@@ -101,7 +101,7 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
 
 <table align="center">
 <tr>
-<td width="50%" valign="top">
+<td width="100%">
 
 ### 🌈 Rainbow ERP
 `Spring Boot` `Feign Client` `MySQL` `Flyway` `Microservices`
@@ -112,7 +112,9 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
 ```
 
 </td>
-<td width="50%" valign="top">
+</tr>
+<tr>
+<td width="100%">
 
 ### 🎓 Skyllx LMS
 `Spring Boot` `React.js` `Next.js` `REST API` `Firebase`
