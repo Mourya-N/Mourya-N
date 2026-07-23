@@ -47,7 +47,7 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
 
 **Backend & Infra**
 <br/>
-<img src="https://skillicons.dev/icons?i=spring,flask,firebase,gcp,linux,postman,git,github&theme=dark" />
+<img src="https://skillicons.dev/icons?i=spring,flask,firebase,gcp,docker,kubernetes,linux,postman,git,github&theme=dark" />
 
 **Frontend**
 <br/>
