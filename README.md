@@ -3,7 +3,7 @@
 <!-- Animated gradient banner -->
 <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F2027,50:2C5364,100:00C9FF&height=220&section=header&text=MOURYA%20N&fontSize=60&fontColor=00F5FF&animation=fadeIn&fontAlignY=38&desc=Software%20Development%20Engineer%20%7C%20Full%20Stack%20%7C%20AI&descAlignY=58&descSize=18" width="100%"/>
 
-<img src="./assets/profile_nobg.png" width="220" />
+<img src="./assets/profile_nobg.png" width="320" />
 
 <br/>
 

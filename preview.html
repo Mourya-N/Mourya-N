@@ -189,8 +189,8 @@ body {
   justify-content: center;
   align-items: flex-end;
   margin-top: 10px;
-  margin-bottom: 20px;
-  height: 300px;
+  margin-bottom: 24px;
+  height: 400px;
 }
 /* wide soft gradient glow behind the person */
 .avatar-container::before {
@@ -198,13 +198,13 @@ body {
   position: absolute;
   bottom: 0; left: 50%;
   transform: translateX(-50%);
-  width: 380px;
-  height: 240px;
+  width: 480px;
+  height: 300px;
   background: radial-gradient(ellipse 70% 60% at 50% 100%,
     rgba(0,245,255,0.28) 0%,
     rgba(123,47,255,0.18) 45%,
     transparent 75%);
-  filter: blur(20px);
+  filter: blur(24px);
   animation: aura-pulse 4s ease-in-out infinite;
   z-index: 0;
   pointer-events: none;
@@ -215,10 +215,10 @@ body {
   position: absolute;
   bottom: 20px; left: 50%;
   transform: translateX(-50%);
-  width: 260px;
-  height: 140px;
+  width: 320px;
+  height: 180px;
   background: radial-gradient(ellipse, rgba(255,45,120,0.14) 0%, transparent 70%);
-  filter: blur(28px);
+  filter: blur(32px);
   animation: aura-pulse 6s ease-in-out infinite reverse;
   z-index: 0;
   pointer-events: none;
@@ -234,7 +234,7 @@ body {
 .avatar-img {
   position: relative;
   z-index: 2;
-  height: 300px;
+  height: 400px;
   width: auto;
   object-fit: contain;
   object-position: bottom center;
