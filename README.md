@@ -160,19 +160,19 @@ Natural-language codebase querying powered by an LLM + vector-search RAG engine,
 <table>
 <tr>
 <td>
-<img src="https://github-readme-stats.vercel.app/api?username=mourya-n&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00F5FF&icon_color=00F5FF&text_color=c9d1d9" height="165"/>
+<img src="https://github-readme-stats-fast.vercel.app/api?username=Mourya-N&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00F5FF&icon_color=00F5FF&text_color=c9d1d9" height="165"/>
 </td>
 <td>
-<img src="https://github-readme-streak-stats.herokuapp.com/?user=mourya-n&theme=tokyonight&hide_border=true&background=0D1117&ring=00F5FF&fire=00F5FF&currStreakLabel=00F5FF" height="165"/>
+<img src="https://github-readme-streak-stats.herokuapp.com/?user=Mourya-N&theme=tokyonight&hide_border=true&background=0D1117&ring=00F5FF&fire=00F5FF&currStreakLabel=00F5FF" height="165"/>
 </td>
 </tr>
 </table>
 
-<img src="https://github-readme-stats.vercel.app/api/top-langs/?username=mourya-n&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00F5FF&text_color=c9d1d9" height="150"/>
+<img src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=Mourya-N&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00F5FF&text_color=c9d1d9" height="150"/>
 
 <br/>
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=mourya-n&theme=react-dark&hide_border=true&bg_color=0D1117&color=00F5FF&line=00F5FF&point=ffffff" width="95%"/>
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=Mourya-N&theme=react-dark&hide_border=true&bg_color=0D1117&color=00F5FF&line=00F5FF&point=ffffff" width="95%"/>
 
 </div>
 
