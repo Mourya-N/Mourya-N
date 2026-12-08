@@ -27,7 +27,7 @@ jobs:
 
           FALLBACK_DESCRIPTIONS = {
               "Mobile-Wallet-with-Multiple-Currency-Support": "NOVAPAY — Multi-currency FinTech payment wallet (Java 21, Spring Boot, PostgreSQL, Kafka, Redis, React).",
-              "LAVRAY": "AI-native desktop web browser with Electron, strict TypeScript, CDP agent loop, and local MCP server.",
+              "LAVRAY": "AI-native desktop web browser with Electron, strict TypeScript, HAYA AI agent loop, and local MCP server.",
               "OmniRAG": "Enterprise multimodal knowledge intelligence platform with Hybrid RAG, Qdrant, FastAPI, and React 19.",
               "MouDevBrain": "MouCodeBrain — AI-powered codebase intelligence platform with Spring Boot, FastAPI, LangChain, and FAISS.",
               "dev.LMS": "Rainbow ERP & LMS microservices ecosystem architecture and full-stack deep-dive.",

@@ -4,21 +4,21 @@
 
 <br/>
 
-<img src="./assets/profile_nobg.png" width="230" alt="Mourya N"/>
+<img src="./assets/profile_nobg.png" width="220" alt="Mourya N"/>
 
 <br/>
 
 <a href="https://github.com/Mourya-N?tab=repositories">
-  <img src="./assets/typing-status.svg" width="640" alt="Building LAVRAY, OmniRAG, NOVAPAY, and scalable full-stack systems"/>
+  <img src="./assets/typing-status.svg" width="680" alt="Building LAVRAY, OmniRAG, and NOVAPAY — Full Stack and AI Systems"/>
 </a>
 
 <br/><br/>
 
-[![Portfolio](https://img.shields.io/badge/Portfolio-0B111D?style=for-the-badge&logo=vercel&logoColor=22D3EE)](https://mourya-n.vercel.app/)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/mourya-n/)
-[![GitHub](https://img.shields.io/badge/GitHub-0F172A?style=for-the-badge&logo=github&logoColor=22D3EE)](https://github.com/Mourya-N)
-[![X](https://img.shields.io/badge/X-000000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/MouryaN23)
-[![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nmourya189@gmail.com)
+<a href="https://mourya-n.vercel.app/"><img src="./assets/badges/portfolio.svg" height="34" alt="Portfolio"/></a>&nbsp;
+<a href="https://www.linkedin.com/in/mourya-n/"><img src="./assets/badges/linkedin.svg" height="34" alt="LinkedIn"/></a>&nbsp;
+<a href="https://github.com/Mourya-N"><img src="./assets/badges/github.svg" height="34" alt="GitHub"/></a>&nbsp;
+<a href="https://x.com/MouryaN23"><img src="./assets/badges/x.svg" height="34" alt="X"/></a>&nbsp;
+<a href="mailto:nmourya189@gmail.com"><img src="./assets/badges/email.svg" height="34" alt="Email"/></a>
 
 </div>
 
@@ -32,7 +32,7 @@
 name: "Mourya N"
 role: "Software Development Engineer — Full Stack & AI Systems"
 location: "Bengaluru, Karnataka, India"
-currently_building: "LAVRAY (AI-Native Browser) & OmniRAG (Multimodal Hybrid RAG)"
+currently_building: "LAVRAY (AI-Native Browser + HAYA AI) & OmniRAG"
 focus: ["Agentic AI Systems", "Distributed Backends", "Full-Stack Engineering"]
 languages: ["Java", "TypeScript", "Python", "JavaScript", "C"]
 philosophy: "Clean code. Scalable systems. Ship with intent."
@@ -50,7 +50,7 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
       <br/>
       <strong>Languages</strong>
       <br/><br/>
-      <img src="https://skillicons.dev/icons?i=java,ts,python,js,c&theme=dark" alt="Java, TypeScript, Python, JavaScript, C"/>
+      <img src="./assets/stack-languages.svg" alt="Java, TypeScript, Python, JavaScript, C"/>
       <br/><br/>
     </td>
     <td width="50%" valign="top" align="center">
@@ -68,14 +68,14 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
       <br/>
       <strong>Backend &amp; Cloud Infra</strong>
       <br/><br/>
-      <img src="https://skillicons.dev/icons?i=spring,fastapi,flask,docker,kubernetes,gcp,firebase,linux&theme=dark" alt="Spring Boot, FastAPI, Flask, Docker, Kubernetes, GCP, Firebase, Linux"/>
+      <img src="./assets/stack-backend.svg" alt="Spring Boot, FastAPI, Docker, Kubernetes, GCP, Firebase, Linux"/>
       <br/><br/>
     </td>
     <td width="50%" valign="top" align="center">
       <br/>
       <strong>Frontend, Desktop &amp; Data</strong>
       <br/><br/>
-      <img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,electron,vite,postgres,mysql,mongodb,redis,kafka&theme=dark" alt="React, Next.js, Tailwind, Electron, Vite, PostgreSQL, MySQL, MongoDB, Redis, Kafka"/>
+      <img src="./assets/stack-frontend-data.svg" alt="React, Next.js, Electron, Tailwind, PostgreSQL, MongoDB, Redis, Kafka"/>
       <br/><br/>
     </td>
   </tr>
@@ -119,7 +119,7 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
 </div>
 
 > **Flagship — [`Mourya-N/LAVRAY`](https://github.com/Mourya-N/LAVRAY)** (`TypeScript` · ★ 1)  
-> An AI-native desktop browser built on **Electron (`WebContentsView`)**, strict **TypeScript**, **React**, **Tailwind CSS**, **Zustand**, **SQLite (`better-sqlite3`)**, and **Chrome DevTools Protocol (`webContents.debugger`)**. Features a **Planner → Executor → Verifier** autonomous browser agent, `Ask` / `Assist` / `Agent` / `Takeover` modes, multi-agent parallel research, deterministic record/replay Skills, `safeStorage` key encryption, and a localhost Bearer-authenticated **MCP server**.
+> An AI-native desktop browser built on **Electron (`WebContentsView`)**, strict **TypeScript**, **React**, **Tailwind CSS**, **Zustand**, **SQLite (`better-sqlite3`)**, and **Chrome DevTools Protocol (`webContents.debugger`)**. Powered by **HAYA AI** (`Ask` / `Assist` / `Agent` / `Takeover` modes) with a **Planner → Executor → Verifier** autonomous agent loop, multi-agent parallel research, deterministic record/replay Skills, `safeStorage` key encryption, and a localhost Bearer-authenticated **MCP server**.
 
 <br/>
 
@@ -176,7 +176,7 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
   <tbody>
     <tr>
       <td><a href="https://github.com/Mourya-N/LAVRAY"><strong>LAVRAY</strong></a></td>
-      <td>AI-native desktop web browser with Electron, strict TypeScript, CDP agent loop, and local MCP server.</td>
+      <td>AI-native desktop web browser with Electron, strict TypeScript, HAYA AI agent loop, and local MCP server.</td>
       <td align="center"><code>TypeScript</code></td>
       <td align="center"><code>2026-12-07</code> · ★ 1</td>
     </tr>
@@ -255,27 +255,10 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
 <img src="./assets/divider.svg" width="100%" alt=""/>
 <br/>
 
-## Live Metrics
+## GitHub Telemetry
 
 <div align="center">
-
-<table>
-  <tr>
-    <td>
-      <img src="https://github-readme-stats-fast.vercel.app/api?username=Mourya-N&show_icons=true&hide_border=true&bg_color=0B111D&title_color=22D3EE&icon_color=38BDF8&text_color=E2E8F0" height="165" alt="Mourya-N GitHub Stats"/>
-    </td>
-    <td>
-      <img src="https://github-readme-streak-stats.herokuapp.com/?user=Mourya-N&hide_border=true&background=0B111D&border=1E293B&ring=22D3EE&fire=38BDF8&currStreakLabel=22D3EE&sideLabels=E2E8F0&currStreakNum=F8FAFC&sideNums=F8FAFC&dates=94A3B8" height="165" alt="Mourya-N Contribution Streak"/>
-    </td>
-  </tr>
-</table>
-
-<img src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=Mourya-N&layout=compact&hide_border=true&bg_color=0B111D&title_color=22D3EE&text_color=E2E8F0" height="150" alt="Top Languages"/>
-
-<br/><br/>
-
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=Mourya-N&hide_border=true&bg_color=0B111D&color=22D3EE&line=38BDF8&point=F8FAFC&area=true&area_color=22D3EE" width="96%" alt="Contribution Activity Graph"/>
-
+  <img src="./assets/github-metrics.svg" width="100%" alt="Mourya-N GitHub Telemetry: 10 public repositories, 6 stars, language breakdown"/>
 </div>
 
 <br/>
@@ -285,12 +268,7 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
 ## Certifications, Signals & Education
 
 <div align="center">
-
-![NPTEL](https://img.shields.io/badge/NPTEL-Big%20Data%20Analytics%20'25-0B111D?style=flat-square&logo=googlescholar&logoColor=22D3EE)
-![Infosys](https://img.shields.io/badge/Infosys%20Springboard-Cryptography%20Fundamentals%20'25-0B111D?style=flat-square&logo=infosys&logoColor=38BDF8)
-![GreatLearning](https://img.shields.io/badge/GreatLearning-DSA%20in%20Java%20'24-0B111D?style=flat-square&logoColor=A78BFA)
-![Ethicalbyte](https://img.shields.io/badge/Ethicalbyte-Cyber%20Security%20'24-0B111D?style=flat-square&logoColor=22D3EE)
-
+  <img src="./assets/certs-row.svg" width="100%" alt="Certifications: NPTEL Big Data Analytics, Infosys Cryptography, GreatLearning DSA in Java, Ethicalbyte Cyber Security"/>
 </div>
 
 <br/>

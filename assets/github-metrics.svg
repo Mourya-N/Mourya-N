@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 168" width="1000" height="168" role="img" aria-label="GitHub Telemetry: 10 public repositories, 6 stars, latest push 2026-12-07, top languages JavaScript, TypeScript, Java">
+  <defs>
+    <linearGradient id="metBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070A10"/>
+      <stop offset="60%" stop-color="#0B111D"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+    <linearGradient id="metBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.4"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="1" y="1" width="998" height="166" rx="14" fill="url(#metBg)" stroke="url(#metBorder)" stroke-width="1"/>
+
+  <text x="28" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#22D3EE">GITHUB TELEMETRY · MOURYA-N</text>
+  <text x="972" y="34" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">Synced 2026-12-08</text>
+
+  <!-- 4 Stat Tiles -->
+  <g transform="translate(28, 52)">
+    <rect x="0" y="0" width="222" height="58" rx="10" fill="#0F172A" stroke="#1E293B"/>
+    <text x="16" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">PUBLIC REPOSITORIES</text>
+    <text x="16" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="20" font-weight="800" fill="#F8FAFC">10 <tspan font-size="12" font-weight="500" fill="#38BDF8">(9 original)</tspan></text>
+  </g>
+
+  <g transform="translate(268, 52)">
+    <rect x="0" y="0" width="222" height="58" rx="10" fill="#0F172A" stroke="#1E293B"/>
+    <text x="16" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">TOTAL STARS</text>
+    <text x="16" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="20" font-weight="800" fill="#F8FAFC">6 <tspan font-size="12" font-weight="500" fill="#FBBF24">★</tspan></text>
+  </g>
+
+  <g transform="translate(508, 52)">
+    <rect x="0" y="0" width="222" height="58" rx="10" fill="#0F172A" stroke="#1E293B"/>
+    <text x="16" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">LATEST ACTIVE PUSH</text>
+    <text x="16" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="18" font-weight="800" fill="#22D3EE">2026-12-07 <tspan font-size="12" font-weight="500" fill="#CBD5E1">· LAVRAY</tspan></text>
+  </g>
+
+  <g transform="translate(748, 52)">
+    <rect x="0" y="0" width="224" height="58" rx="10" fill="#0F172A" stroke="#1E293B"/>
+    <text x="16" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">CORE STACK FOCUS</text>
+    <text x="16" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="16" font-weight="700" fill="#C4B5FD">TS · Java · Python</text>
+  </g>
+
+  <!-- Language Distribution Bar -->
+  <text x="28" y="135" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">ORIGINAL REPO LANGUAGES</text>
+  <rect x="210" y="126" width="762" height="10" rx="5" fill="#0F172A" stroke="#1E293B"/>
+  <rect x="210" y="126" width="339" height="10" rx="5" fill="#F7DF1E"/>
+  <rect x="549" y="126" width="254" height="10" fill="#3178C6"/>
+  <rect x="803" y="126" width="85" height="10" fill="#F97316"/>
+  <rect x="888" y="126" width="84" height="10" rx="5" fill="#22D3EE"/>
+
+  <g transform="translate(210, 154)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#CBD5E1">
+    <circle cx="5" cy="-3.5" r="4" fill="#F7DF1E"/><text x="15" y="0">JavaScript (44%)</text>
+    <circle cx="155" cy="-3.5" r="4" fill="#3178C6"/><text x="165" y="0">TypeScript (33%)</text>
+    <circle cx="305" cy="-3.5" r="4" fill="#F97316"/><text x="315" y="0">Java (11%)</text>
+    <circle cx="425" cy="-3.5" r="4" fill="#22D3EE"/><text x="435" y="0">HTML / Assets (11%)</text>
+  </g>
+</svg>
