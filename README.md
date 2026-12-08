@@ -255,10 +255,23 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
 <img src="./assets/divider.svg" width="100%" alt=""/>
 <br/>
 
-## GitHub Telemetry
+## Live Contribution Metrics
 
 <div align="center">
-  <img src="./assets/github-metrics.svg" width="100%" alt="Mourya-N GitHub Telemetry: 10 public repositories, 6 stars, language breakdown"/>
+  <img src="./assets/github-metrics.svg" width="100%" alt="Mourya-N Live Contribution Telemetry: 307 contributions in the last year, 53-week heatmap, streaks, and languages"/>
+  <br/><br/>
+  <table>
+    <tr>
+      <td>
+        <img src="https://github-readme-stats-fast.vercel.app/api?username=Mourya-N&show_icons=true&hide_border=true&bg_color=0B111D&title_color=22D3EE&icon_color=38BDF8&text_color=E2E8F0" height="160" alt="Mourya-N GitHub Stats"/>
+      </td>
+      <td>
+        <img src="https://github-readme-streak-stats.herokuapp.com/?user=Mourya-N&hide_border=true&background=0B111D&ring=22D3EE&fire=38BDF8&currStreakLabel=22D3EE&sideLabels=E2E8F0&currStreakNum=F8FAFC&sideNums=F8FAFC&dates=94A3B8" height="160" alt="Mourya-N Contribution Streak"/>
+      </td>
+    </tr>
+  </table>
+  <br/>
+  <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Mourya-N&theme=tokyonight" width="96%" alt="Mourya-N Live Contributions Graph"/>
 </div>
 
 <br/>

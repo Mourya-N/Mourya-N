@@ -1,4 +1,4 @@
-name: Update Recently Updated Repos
+name: Update Recently Updated Repos & Metrics
 
 on:
   schedule:
@@ -14,11 +14,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Refresh recently updated repositories block
+      - name: Refresh recently updated repositories and live contribution SVG
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 - <<'EOF'
+          from collections import Counter
+          from datetime import datetime, timezone
           import html
           import json
           import os
@@ -45,83 +47,259 @@ jobs:
           if token:
               headers["Authorization"] = f"Bearer {token}"
 
-          req = urllib.request.Request(
-              "https://api.github.com/users/Mourya-N/repos?sort=pushed&per_page=15",
-              headers=headers,
-          )
-          with urllib.request.urlopen(req, timeout=15) as resp:
-              repos = [
-                  r for r in json.loads(resp.read())
-                  if not r.get("fork")
-                  and not r.get("private")
-                  and not r.get("archived")
-                  and r.get("name") not in EXCLUDED_REPOS
-              ][:6]
+          with urllib.request.urlopen(
+              urllib.request.Request("https://api.github.com/users/Mourya-N", headers=headers),
+              timeout=15,
+          ) as resp:
+              user = json.loads(resp.read())
 
-          if not repos:
-              raise SystemExit(0)
+          with urllib.request.urlopen(
+              urllib.request.Request("https://api.github.com/users/Mourya-N/repos?sort=pushed&per_page=30", headers=headers),
+              timeout=15,
+          ) as resp:
+              all_repos = json.loads(resp.read())
 
-          def clean_desc(repo):
-              raw = (repo.get("description") or "").strip()
-              if not raw or raw.lower() in {"ai native", "full stack application", "portfolio"}:
-                  raw = FALLBACK_DESCRIPTIONS.get(repo["name"], raw or "Open-source software project.")
-              raw = re.sub(r"\*\*(.*?)\*\*", r"\1", raw)
-              if len(raw) > 120:
-                  raw = raw[:117].rstrip() + "..."
-              return html.escape(raw)
+          repos = [
+              r for r in all_repos
+              if not r.get("fork")
+              and not r.get("private")
+              and not r.get("archived")
+              and r.get("name") not in EXCLUDED_REPOS
+          ][:6]
 
-          rows = []
-          for r in repos:
-              name = html.escape(r["name"])
-              url = html.escape(r["html_url"])
-              lang = html.escape(r.get("language") or "Code")
-              pushed = html.escape((r.get("pushed_at") or "")[:10])
-              stars = r.get("stargazers_count") or 0
-              star_str = f" · ★ {stars}" if stars > 0 else ""
-              desc = clean_desc(r)
-              rows.append(
-                  f'    <tr>\n'
-                  f'      <td><a href="{url}"><strong>{name}</strong></a></td>\n'
-                  f'      <td>{desc}</td>\n'
-                  f'      <td align="center"><code>{lang}</code></td>\n'
-                  f'      <td align="center"><code>{pushed}</code>{star_str}</td>\n'
-                  f'    </tr>'
+          if repos:
+              def clean_desc(repo):
+                  raw = (repo.get("description") or "").strip()
+                  if not raw or raw.lower() in {"ai native", "full stack application", "portfolio"}:
+                      raw = FALLBACK_DESCRIPTIONS.get(repo["name"], raw or "Open-source software project.")
+                  raw = re.sub(r"\*\*(.*?)\*\*", r"\1", raw)
+                  if len(raw) > 120:
+                      raw = raw[:117].rstrip() + "..."
+                  return html.escape(raw)
+
+              rows = []
+              for r in repos:
+                  name = html.escape(r["name"])
+                  url = html.escape(r["html_url"])
+                  lang = html.escape(r.get("language") or "Code")
+                  pushed = html.escape((r.get("pushed_at") or "")[:10])
+                  stars = r.get("stargazers_count") or 0
+                  star_str = f" · ★ {stars}" if stars > 0 else ""
+                  desc = clean_desc(r)
+                  rows.append(
+                      f'    <tr>\n'
+                      f'      <td><a href="{url}"><strong>{name}</strong></a></td>\n'
+                      f'      <td>{desc}</td>\n'
+                      f'      <td align="center"><code>{lang}</code></td>\n'
+                      f'      <td align="center"><code>{pushed}</code>{star_str}</td>\n'
+                      f'    </tr>'
+                  )
+
+              block = (
+                  "<!-- RECENTLY-UPDATED:START -->\n"
+                  '<table width="100%">\n'
+                  '  <thead>\n'
+                  '    <tr>\n'
+                  '      <th align="left">Repository</th>\n'
+                  '      <th align="left">Overview</th>\n'
+                  '      <th align="center">Stack</th>\n'
+                  '      <th align="center">Last Push</th>\n'
+                  '    </tr>\n'
+                  '  </thead>\n'
+                  '  <tbody>\n'
+                  + "\n".join(rows)
+                  + '\n  </tbody>\n'
+                  '</table>\n'
+                  "<!-- RECENTLY-UPDATED:END -->"
               )
 
-          block = (
-              "<!-- RECENTLY-UPDATED:START -->\n"
-              '<table width="100%">\n'
-              '  <thead>\n'
-              '    <tr>\n'
-              '      <th align="left">Repository</th>\n'
-              '      <th align="left">Overview</th>\n'
-              '      <th align="center">Stack</th>\n'
-              '      <th align="center">Last Push</th>\n'
-              '    </tr>\n'
-              '  </thead>\n'
-              '  <tbody>\n'
-              + "\n".join(rows)
-              + '\n  </tbody>\n'
-              '</table>\n'
-              "<!-- RECENTLY-UPDATED:END -->"
-          )
+              with open("README.md", "r", encoding="utf-8") as f:
+                  content = f.read()
 
-          with open("README.md", "r", encoding="utf-8") as f:
-              content = f.read()
+              updated = re.sub(
+                  r"<!-- RECENTLY-UPDATED:START -->.*?<!-- RECENTLY-UPDATED:END -->",
+                  block,
+                  content,
+                  flags=re.DOTALL,
+              )
+              if updated != content:
+                  with open("README.md", "w", encoding="utf-8") as f:
+                      f.write(updated)
 
-          updated = re.sub(
-              r"<!-- RECENTLY-UPDATED:START -->.*?<!-- RECENTLY-UPDATED:END -->",
-              block,
-              content,
-              flags=re.DOTALL,
+          # Refresh live contribution heatmap SVG
+          contrib_req = urllib.request.Request(
+              "https://github.com/users/Mourya-N/contributions",
+              headers={"User-Agent": "Mozilla/5.0"},
           )
-          if updated != content:
-              with open("README.md", "w", encoding="utf-8") as f:
-                  f.write(updated)
+          with urllib.request.urlopen(contrib_req, timeout=15) as resp:
+              contrib_html = resp.read().decode("utf-8", errors="replace")
+
+          m_total = re.search(r"(\d[\d,]*)\s+contributions?\s+in\s+the\s+last\s+year", contrib_html)
+          total_contribs = m_total.group(1) if m_total else "0"
+          cells = sorted(re.findall(r'data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="(\d)"', contrib_html))
+          active_days = sum(1 for _, lvl in cells if int(lvl) > 0)
+
+          max_streak = 0
+          run = 0
+          for _, lvl in cells:
+              if int(lvl) > 0:
+                  run += 1
+                  max_streak = max(max_streak, run)
+              else:
+                  run = 0
+
+          non_fork = [r for r in all_repos if not r.get("fork") and not r.get("private")]
+          total_stars = sum(r.get("stargazers_count", 0) for r in all_repos)
+          latest_repo = max(non_fork, key=lambda r: r.get("pushed_at", ""))
+          latest_date = html.escape(latest_repo["pushed_at"][:10])
+          latest_name = html.escape(latest_repo["name"])
+          langs = Counter(r.get("language") for r in non_fork if r.get("language"))
+          total_lang_repos = sum(langs.values()) or 1
+
+          LEVEL_COLORS = {
+              "0": "#111927",
+              "1": "#0E4F6E",
+              "2": "#0891B2",
+              "3": "#22D3EE",
+              "4": "#67E8F9",
+          }
+          rects = []
+          if cells:
+              start_dt = datetime.strptime(cells[0][0], "%Y-%m-%d")
+              start_wd = (start_dt.weekday() + 1) % 7
+              for i, (_, lvl) in enumerate(cells):
+                  pos = start_wd + i
+                  col, row = pos // 7, pos % 7
+                  x = 28 + col * 17.8
+                  y = 148 + row * 15
+                  color = LEVEL_COLORS.get(lvl, "#111927")
+                  stroke = ' stroke="#1E293B" stroke-width="0.6"' if lvl == "0" else ""
+                  rects.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="12.5" height="12.5" rx="2.5" fill="{color}"{stroke}/>')
+
+          LANG_COLORS = {
+              "JavaScript": "#F7DF1E",
+              "TypeScript": "#3178C6",
+              "Java": "#F97316",
+              "Python": "#38BDF8",
+              "HTML": "#22D3EE",
+          }
+          bar_x = 210.0
+          bar_w = 762.0
+          bar_segments = []
+          legend_items = []
+          top_langs = langs.most_common(4)
+          lx = 0
+          for i, (lang, cnt) in enumerate(top_langs):
+              w = (cnt / total_lang_repos) * bar_w
+              if i == len(top_langs) - 1:
+                  w = (210.0 + bar_w) - bar_x
+              col = LANG_COLORS.get(lang, "#A78BFA")
+              rx = ' rx="5"' if i == 0 or i == len(top_langs) - 1 else ""
+              bar_segments.append(f'<rect x="{bar_x:.1f}" y="274" width="{w:.1f}" height="9"{rx} fill="{col}"/>')
+              pct = round((cnt / total_lang_repos) * 100)
+              legend_items.append(f'<circle cx="{lx + 5}" cy="-3.5" r="4" fill="{col}"/><text x="{lx + 15}" y="0">{html.escape(lang)} ({pct}%)</text>')
+              lx += 155
+              bar_x += w
+
+          synced_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+          svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 318" width="1000" height="318" role="img" aria-label="GitHub Live Contributions: {total_contribs} contributions in the last year across {len(non_fork)} original repositories">
+            <defs>
+              <linearGradient id="metBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#05080F"/>
+                <stop offset="55%" stop-color="#0B111D"/>
+                <stop offset="100%" stop-color="#0F172A"/>
+              </linearGradient>
+              <linearGradient id="metBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#1E293B"/>
+                <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.45"/>
+              </linearGradient>
+              <linearGradient id="cometTailM" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
+                <stop offset="100%" stop-color="#BAE6FD" stop-opacity="0.85"/>
+              </linearGradient>
+              <clipPath id="metClip">
+                <rect x="1" y="1" width="998" height="316" rx="14"/>
+              </clipPath>
+            </defs>
+            <style>
+              .star-tw {{ animation: twinkle 3.6s ease-in-out infinite; }}
+              .comet-m {{ animation: shootM 7s linear infinite; }}
+              @keyframes twinkle {{ 0%, 100% {{ opacity: 0.25; }} 50% {{ opacity: 0.9; }} }}
+              @keyframes shootM {{
+                0% {{ transform: translate(-120px, -40px); opacity: 0; }}
+                8% {{ opacity: 0.9; }}
+                35% {{ transform: translate(620px, 190px); opacity: 0; }}
+                100% {{ transform: translate(620px, 190px); opacity: 0; }}
+              }}
+              @media (prefers-reduced-motion: reduce) {{
+                .star-tw, .comet-m {{ animation: none; opacity: 0.65; transform: none; }}
+              }}
+            </style>
+            <g clip-path="url(#metClip)">
+              <rect x="0" y="0" width="1000" height="318" fill="url(#metBg)"/>
+              <g fill="#E2E8F0">
+                <circle cx="88" cy="24" r="1.2" class="star-tw"/>
+                <circle cx="312" cy="18" r="1.5" fill="#22D3EE" class="star-tw"/>
+                <circle cx="640" cy="28" r="1.1" class="star-tw"/>
+                <circle cx="890" cy="22" r="1.4" fill="#A78BFA" class="star-tw"/>
+                <circle cx="950" cy="128" r="1.2" class="star-tw"/>
+                <circle cx="48" cy="288" r="1.3" fill="#22D3EE" class="star-tw"/>
+              </g>
+              <polygon points="944,244 956,238 966,248 960,260 946,258" fill="#1E293B" fill-opacity="0.7" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
+              <g class="comet-m">
+                <line x1="60" y1="20" x2="145" y2="48" stroke="url(#cometTailM)" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="145" cy="48" r="2.2" fill="#E0F2FE"/>
+              </g>
+              <text x="28" y="34" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="1.2" fill="#22D3EE">LIVE CONTRIBUTION TELEMETRY · MOURYA-N</text>
+              <text x="972" y="34" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#94A3B8">Synced {synced_date}</text>
+              <g transform="translate(28, 50)">
+                <rect x="0" y="0" width="222" height="62" rx="10" fill="#0F172A" fill-opacity="0.88" stroke="#1E293B"/>
+                <text x="16" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">YEARLY CONTRIBUTIONS</text>
+                <text x="16" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="21" font-weight="800" fill="#22D3EE">{total_contribs} <tspan font-size="11.5" font-weight="500" fill="#CBD5E1">({active_days} active days)</tspan></text>
+              </g>
+              <g transform="translate(268, 50)">
+                <rect x="0" y="0" width="222" height="62" rx="10" fill="#0F172A" fill-opacity="0.88" stroke="#1E293B"/>
+                <text x="16" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">STREAK &amp; REPOSITORIES</text>
+                <text x="16" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="20" font-weight="800" fill="#F8FAFC">{max_streak}d best <tspan font-size="12" font-weight="500" fill="#38BDF8">· {len(all_repos)} repos</tspan></text>
+              </g>
+              <g transform="translate(508, 50)">
+                <rect x="0" y="0" width="222" height="62" rx="10" fill="#0F172A" fill-opacity="0.88" stroke="#1E293B"/>
+                <text x="16" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">LATEST ACTIVE PUSH</text>
+                <text x="16" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="18" font-weight="800" fill="#A78BFA">{latest_date} <tspan font-size="11.5" font-weight="500" fill="#CBD5E1">· {latest_name}</tspan></text>
+              </g>
+              <g transform="translate(748, 50)">
+                <rect x="0" y="0" width="224" height="62" rx="10" fill="#0F172A" fill-opacity="0.88" stroke="#1E293B"/>
+                <text x="16" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">COMMUNITY &amp; STARS</text>
+                <text x="16" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="20" font-weight="800" fill="#F8FAFC">{total_stars} ★ <tspan font-size="12" font-weight="500" fill="#34D399">· {user.get("followers", 10)} followers</tspan></text>
+              </g>
+              <text x="28" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#94A3B8">53-WEEK CONTRIBUTION HEATMAP</text>
+              <g transform="translate(822, 126)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#64748B">
+                <text x="0" y="9">Less</text>
+                <rect x="30" y="0" width="10" height="10" rx="2" fill="#111927" stroke="#1E293B" stroke-width="0.6"/>
+                <rect x="44" y="0" width="10" height="10" rx="2" fill="#0E4F6E"/>
+                <rect x="58" y="0" width="10" height="10" rx="2" fill="#0891B2"/>
+                <rect x="72" y="0" width="10" height="10" rx="2" fill="#22D3EE"/>
+                <rect x="86" y="0" width="10" height="10" rx="2" fill="#67E8F9"/>
+                <text x="102" y="9">More</text>
+              </g>
+              <g>{"".join(rects)}</g>
+              <text x="28" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">ORIGINAL REPO LANGUAGES</text>
+              <rect x="210" y="274" width="762" height="9" rx="4.5" fill="#0F172A" stroke="#1E293B"/>
+              {"".join(bar_segments)}
+              <g transform="translate(210, 302)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#CBD5E1">
+                {"".join(legend_items)}
+              </g>
+            </g>
+            <rect x="1" y="1" width="998" height="316" rx="14" fill="none" stroke="url(#metBorder)" stroke-width="1"/>
+          </svg>'''
+
+          with open("assets/github-metrics.svg", "w", encoding="utf-8") as f:
+              f.write(svg)
           EOF
 
       - name: Commit changes if updated
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git diff --quiet README.md || (git add README.md && git commit -m "chore: refresh recently updated repositories" && git push)
+          git diff --quiet README.md assets/github-metrics.svg || (git add README.md assets/github-metrics.svg && git commit -m "chore: refresh recently updated repos and live metrics" && git push)

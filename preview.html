@@ -1361,9 +1361,16 @@ section.visible {
 
   <!-- ═══════════════ LIVE METRICS ═══════════════ -->
   <section>
-    <h2 class="sec-header"><span class="sec-icon">📡</span> Live Telemetry</h2>
+    <h2 class="sec-header"><span class="sec-icon">📡</span> Live Contribution Metrics</h2>
+    <div class="stats-full" style="margin-bottom:16px;">
+      <img src="./assets/github-metrics.svg" alt="Mourya-N Live Contribution Heatmap &amp; Telemetry"/>
+    </div>
+    <div class="stats-wrap">
+      <img src="https://github-readme-stats-fast.vercel.app/api?username=Mourya-N&show_icons=true&hide_border=true&bg_color=0B111D&title_color=22D3EE&icon_color=38BDF8&text_color=E2E8F0" height="160" alt="GitHub Stats"/>
+      <img src="https://github-readme-streak-stats.herokuapp.com/?user=Mourya-N&hide_border=true&background=0B111D&ring=22D3EE&fire=38BDF8&currStreakLabel=22D3EE&sideLabels=E2E8F0&currStreakNum=F8FAFC&sideNums=F8FAFC&dates=94A3B8" height="160" alt="Contribution Streak"/>
+    </div>
     <div class="stats-full">
-      <img src="./assets/github-metrics.svg" alt="Mourya-N GitHub Telemetry"/>
+      <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Mourya-N&theme=tokyonight" alt="Live Contribution Graph"/>
     </div>
   </section>
 
@@ -1418,13 +1425,15 @@ section.visible {
 <script>
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* Starfield */
-(function initStarfield() {
-  if (prefersReducedMotion) return;
+/* Cosmic Background: Stars, Asteroids & Comets */
+(function initCosmos() {
   const canvas = document.getElementById('starfield');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const stars = [];
+  const asteroids = [];
+  const comets = [];
+  const STAR_COLORS = ['#e2e8f0', '#7dd3fc', '#22d3ee', '#c4b5fd'];
 
   function resize() {
     canvas.width = window.innerWidth;
@@ -1433,33 +1442,161 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
   resize();
   window.addEventListener('resize', resize);
 
-  for (let i = 0; i < 140; i++) {
+  for (let i = 0; i < 200; i++) {
+    const r = Math.random() * 1.6 + 0.3;
     stars.push({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      r: Math.random() * 1.3 + 0.3,
-      vx: (Math.random() - 0.5) * 0.1,
-      vy: (Math.random() - 0.5) * 0.1,
+      r,
+      vx: (Math.random() - 0.5) * 0.08,
+      vy: (Math.random() - 0.5) * 0.08,
       alpha: Math.random() * 0.7 + 0.2,
-      flicker: Math.random() * 0.015 + 0.003,
-      dir: 1
+      flicker: Math.random() * 0.014 + 0.003,
+      dir: Math.random() > 0.5 ? 1 : -1,
+      color: STAR_COLORS[i % STAR_COLORS.length]
     });
   }
 
+  for (let i = 0; i < 14; i++) {
+    const sides = 6 + Math.floor(Math.random() * 4);
+    const radius = 8 + Math.random() * 16;
+    const pts = [];
+    for (let j = 0; j < sides; j++) {
+      const ang = (j / sides) * Math.PI * 2;
+      const dist = radius * (0.68 + Math.random() * 0.42);
+      pts.push({ x: Math.cos(ang) * dist, y: Math.sin(ang) * dist });
+    }
+    asteroids.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() * 0.25 + 0.08) * (Math.random() > 0.5 ? 1 : -1),
+      vy: (Math.random() * 0.16 + 0.04) * (Math.random() > 0.5 ? 1 : -1),
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.006,
+      radius,
+      pts,
+      rim: i % 2 === 0 ? 'rgba(56, 189, 248, 0.35)' : 'rgba(167, 139, 250, 0.35)'
+    });
+  }
+
+  function spawnComet(initial = false) {
+    const fromLeft = Math.random() > 0.35;
+    const x = initial ? Math.random() * canvas.width : (fromLeft ? -80 : Math.random() * canvas.width * 0.6);
+    const y = initial ? Math.random() * canvas.height * 0.6 : -60;
+    const speed = 5 + Math.random() * 4;
+    const angle = Math.PI * (0.16 + Math.random() * 0.14);
+    comets.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      len: 110 + Math.random() * 90,
+      alpha: 0.9,
+      hue: Math.random() > 0.4 ? '#22d3ee' : '#a78bfa'
+    });
+  }
+
+  if (prefersReducedMotion) {
+    spawnComet(true);
+    spawnComet(true);
+  }
+
+  let frame = 0;
   function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // 1. Stars
     for (const s of stars) {
-      s.x = (s.x + s.vx + canvas.width) % canvas.width;
-      s.y = (s.y + s.vy + canvas.height) % canvas.height;
-      s.alpha += s.flicker * s.dir;
-      if (s.alpha >= 0.9 || s.alpha <= 0.15) s.dir *= -1;
+      if (!prefersReducedMotion) {
+        s.x = (s.x + s.vx + canvas.width) % canvas.width;
+        s.y = (s.y + s.vy + canvas.height) % canvas.height;
+        s.alpha += s.flicker * s.dir;
+        if (s.alpha >= 0.95 || s.alpha <= 0.15) s.dir *= -1;
+      }
+      ctx.save();
       ctx.globalAlpha = s.alpha;
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      ctx.fillStyle = s.r > 1.25 ? '#22d3ee' : '#e2e8f0';
+      ctx.fillStyle = s.color;
+      if (s.r > 1.35) {
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = s.color;
+      }
       ctx.fill();
+      ctx.restore();
     }
-    requestAnimationFrame(draw);
+
+    // 2. Asteroids
+    for (const a of asteroids) {
+      if (!prefersReducedMotion) {
+        a.x += a.vx;
+        a.y += a.vy;
+        a.rot += a.vrot;
+        if (a.x < -40) a.x = canvas.width + 40;
+        if (a.x > canvas.width + 40) a.x = -40;
+        if (a.y < -40) a.y = canvas.height + 40;
+        if (a.y > canvas.height + 40) a.y = -40;
+      }
+      ctx.save();
+      ctx.translate(a.x, a.y);
+      ctx.rotate(a.rot);
+      ctx.beginPath();
+      a.pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(30, 41, 59, 0.55)';
+      ctx.fill();
+      ctx.strokeStyle = a.rim;
+      ctx.lineWidth = 1.1;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(-a.radius * 0.25, -a.radius * 0.2, a.radius * 0.2, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.7)';
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 3. Comets
+    if (!prefersReducedMotion) {
+      if (frame % 140 === 20 && comets.length < 3) spawnComet(false);
+    }
+    for (let i = comets.length - 1; i >= 0; i--) {
+      const c = comets[i];
+      if (!prefersReducedMotion) {
+        c.x += c.vx;
+        c.y += c.vy;
+      }
+      const mag = Math.hypot(c.vx, c.vy) || 1;
+      const tx = c.x - (c.vx / mag) * c.len;
+      const ty = c.y - (c.vy / mag) * c.len;
+      const grad = ctx.createLinearGradient(tx, ty, c.x, c.y);
+      grad.addColorStop(0, 'rgba(34, 211, 238, 0)');
+      grad.addColorStop(1, c.hue);
+
+      ctx.save();
+      ctx.globalAlpha = c.alpha;
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(tx, ty);
+      ctx.lineTo(c.x, c.y);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, 2.6, 0, Math.PI * 2);
+      ctx.fillStyle = '#f8fafc';
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = c.hue;
+      ctx.fill();
+      ctx.restore();
+
+      if (!prefersReducedMotion && (c.x > canvas.width + 180 || c.y > canvas.height + 180)) {
+        comets.splice(i, 1);
+      }
+    }
+
+    frame++;
+    if (!prefersReducedMotion) requestAnimationFrame(draw);
   }
   draw();
 })();
