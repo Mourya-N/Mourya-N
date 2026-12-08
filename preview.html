@@ -231,9 +231,17 @@ button:focus-visible {
   position: relative;
   display: flex;
   justify-content: center;
-  align-items: flex-end;
+  align-items: center;
+  gap: 24px;
   margin: 4px auto 20px;
-  height: 290px;
+  min-height: 290px;
+}
+.avatar-side-icons {
+  position: relative;
+  z-index: 2;
+  width: 230px;
+  height: auto;
+  flex-shrink: 0;
 }
 
 .avatar-container::before {
@@ -888,7 +896,9 @@ section.visible {
 @media (max-width: 720px) {
   .hero-content { padding: 14px 20px 28px; }
   .stack-grid, .two-col, .project-grid, .signal-grid { grid-template-columns: 1fr; }
-  .avatar-container, .avatar-img { height: 220px; }
+  .avatar-container { min-height: 220px; gap: 10px; }
+  .avatar-img { height: 220px; }
+  .avatar-side-icons { width: 105px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -929,7 +939,9 @@ section.visible {
 
     <div class="hero-content">
       <div class="avatar-container">
+        <img class="avatar-side-icons" src="./assets/hero-left-icons.svg" alt="Floating computer, code brackets, Git, and chip icons"/>
         <img class="avatar-img" id="avatarRing" src="./assets/profile_nobg.png" alt="Mourya N portrait"/>
+        <img class="avatar-side-icons" src="./assets/hero-right-icons.svg" alt="Floating laptop, terminal, AI, and server icons"/>
       </div>
 
       <div class="typing-wrap">

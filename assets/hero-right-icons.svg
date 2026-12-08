@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 230" width="240" height="230" role="img" aria-label="Floating laptop, server, AI, and database developer icons">
+  <defs>
+    <linearGradient id="rCard" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B111D"/>
+      <stop offset="100%" stop-color="#111C33"/>
+    </linearGradient>
+    <filter id="rShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#020617" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <style>
+    .fr1 { animation: floatRA 4.8s ease-in-out 0.3s infinite; }
+    .fr2 { animation: floatRB 5.2s ease-in-out 0.9s infinite; }
+    .fr3 { animation: floatRA 4.5s ease-in-out 1.4s infinite; }
+    .fr4 { animation: floatRB 5.6s ease-in-out 0.2s infinite; }
+    @keyframes floatRA {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes floatRB {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(6px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .fr1, .fr2, .fr3, .fr4 { animation: none; transform: none; }
+    }
+  </style>
+
+  <!-- Subtle connector arcs -->
+  <path d="M98 78 Q128 62 162 56" fill="none" stroke="#22D3EE" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <path d="M96 154 Q124 142 150 156" fill="none" stroke="#8B5CF6" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <circle cx="44" cy="28" r="1.7" fill="#A78BFA" fill-opacity="0.65"/>
+  <circle cx="198" cy="112" r="1.6" fill="#22D3EE" fill-opacity="0.65"/>
+
+  <!-- 1. Developer Laptop / IDE -->
+  <g class="fr1" filter="url(#rShadow)">
+    <g transform="translate(152, 20)">
+      <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#rCard)" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="1.2"/>
+      <rect x="15" y="17" width="34" height="23" rx="3" fill="#070B12" stroke="#22D3EE" stroke-width="1.7"/>
+      <path d="M10 43 H54 L51 47 H13 Z" fill="#38BDF8"/>
+      <path d="M21 24 H33 M21 29 H41 M21 34 H29" stroke="#A78BFA" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- 2. Terminal / CLI Window -->
+  <g class="fr2" filter="url(#rShadow)">
+    <g transform="translate(38, 52)">
+      <rect x="0" y="0" width="58" height="58" rx="14" fill="url(#rCard)" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2"/>
+      <rect x="12" y="14" width="34" height="30" rx="4" fill="#070B12" stroke="#38BDF8" stroke-width="1.6"/>
+      <path d="M18 25 L24 29 L18 33" fill="none" stroke="#22D3EE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M27 33 H37" stroke="#E2E8F0" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- 3. AI / Agentic Spark -->
+  <g class="fr3" filter="url(#rShadow)">
+    <g transform="translate(146, 130)">
+      <rect x="0" y="0" width="58" height="58" rx="14" fill="url(#rCard)" stroke="#8B5CF6" stroke-opacity="0.55" stroke-width="1.2"/>
+      <path d="M29 14 L32.5 24.5 L43 28 L32.5 31.5 L29 42 L25.5 31.5 L15 28 L25.5 24.5 Z" fill="none" stroke="#A78BFA" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="40" cy="17" r="2.2" fill="#22D3EE"/>
+    </g>
+  </g>
+
+  <!-- 4. Server / Database Stack -->
+  <g class="fr4" filter="url(#rShadow)">
+    <g transform="translate(46, 144)">
+      <rect x="0" y="0" width="54" height="54" rx="14" fill="url(#rCard)" stroke="#34D399" stroke-opacity="0.5" stroke-width="1.2"/>
+      <rect x="13" y="14" width="28" height="10" rx="2.5" fill="#070B12" stroke="#38BDF8" stroke-width="1.5"/>
+      <rect x="13" y="29" width="28" height="10" rx="2.5" fill="#070B12" stroke="#34D399" stroke-width="1.5"/>
+      <circle cx="19" cy="19" r="1.5" fill="#22D3EE"/>
+      <circle cx="19" cy="34" r="1.5" fill="#34D399"/>
+      <path d="M24 19 H35 M24 34 H35" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

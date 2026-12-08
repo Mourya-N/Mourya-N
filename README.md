@@ -4,7 +4,9 @@
 
 <br/>
 
+<img src="./assets/hero-left-icons.svg" width="215" alt="Computer, code brackets, Git branch, and chip icons"/>
 <img src="./assets/profile_nobg.png" width="220" alt="Mourya N"/>
+<img src="./assets/hero-right-icons.svg" width="215" alt="Laptop, terminal, AI, and server icons"/>
 
 <br/>
 
