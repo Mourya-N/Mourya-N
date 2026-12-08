@@ -1,0 +1,127 @@
+name: Update Recently Updated Repos
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Refresh recently updated repositories block
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'EOF'
+          import html
+          import json
+          import os
+          import re
+          import urllib.request
+
+          FALLBACK_DESCRIPTIONS = {
+              "Mobile-Wallet-with-Multiple-Currency-Support": "NOVAPAY — Multi-currency FinTech payment wallet (Java 21, Spring Boot, PostgreSQL, Kafka, Redis, React).",
+              "LAVRAY": "AI-native desktop web browser with Electron, strict TypeScript, CDP agent loop, and local MCP server.",
+              "OmniRAG": "Enterprise multimodal knowledge intelligence platform with Hybrid RAG, Qdrant, FastAPI, and React 19.",
+              "MouDevBrain": "MouCodeBrain — AI-powered codebase intelligence platform with Spring Boot, FastAPI, LangChain, and FAISS.",
+              "dev.LMS": "Rainbow ERP & LMS microservices ecosystem architecture and full-stack deep-dive.",
+              "ttm": "Team Task Manager — Full-stack Kanban & RBAC collaboration app with Spring Boot, React, and MongoDB.",
+              "My-Portfolio": "Interactive SDE portfolio powered by React and a Spring Boot + MongoDB backend.",
+          }
+
+          EXCLUDED_REPOS = {"Mourya-N", "Engagement-TEMP"}
+
+          headers = {
+              "Accept": "application/vnd.github+json",
+              "User-Agent": "profile-readme-updater",
+          }
+          token = os.environ.get("GH_TOKEN")
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+
+          req = urllib.request.Request(
+              "https://api.github.com/users/Mourya-N/repos?sort=pushed&per_page=15",
+              headers=headers,
+          )
+          with urllib.request.urlopen(req, timeout=15) as resp:
+              repos = [
+                  r for r in json.loads(resp.read())
+                  if not r.get("fork")
+                  and not r.get("private")
+                  and not r.get("archived")
+                  and r.get("name") not in EXCLUDED_REPOS
+              ][:6]
+
+          if not repos:
+              raise SystemExit(0)
+
+          def clean_desc(repo):
+              raw = (repo.get("description") or "").strip()
+              if not raw or raw.lower() in {"ai native", "full stack application", "portfolio"}:
+                  raw = FALLBACK_DESCRIPTIONS.get(repo["name"], raw or "Open-source software project.")
+              raw = re.sub(r"\*\*(.*?)\*\*", r"\1", raw)
+              if len(raw) > 120:
+                  raw = raw[:117].rstrip() + "..."
+              return html.escape(raw)
+
+          rows = []
+          for r in repos:
+              name = html.escape(r["name"])
+              url = html.escape(r["html_url"])
+              lang = html.escape(r.get("language") or "Code")
+              pushed = html.escape((r.get("pushed_at") or "")[:10])
+              stars = r.get("stargazers_count") or 0
+              star_str = f" · ★ {stars}" if stars > 0 else ""
+              desc = clean_desc(r)
+              rows.append(
+                  f'    <tr>\n'
+                  f'      <td><a href="{url}"><strong>{name}</strong></a></td>\n'
+                  f'      <td>{desc}</td>\n'
+                  f'      <td align="center"><code>{lang}</code></td>\n'
+                  f'      <td align="center"><code>{pushed}</code>{star_str}</td>\n'
+                  f'    </tr>'
+              )
+
+          block = (
+              "<!-- RECENTLY-UPDATED:START -->\n"
+              '<table width="100%">\n'
+              '  <thead>\n'
+              '    <tr>\n'
+              '      <th align="left">Repository</th>\n'
+              '      <th align="left">Overview</th>\n'
+              '      <th align="center">Stack</th>\n'
+              '      <th align="center">Last Push</th>\n'
+              '    </tr>\n'
+              '  </thead>\n'
+              '  <tbody>\n'
+              + "\n".join(rows)
+              + '\n  </tbody>\n'
+              '</table>\n'
+              "<!-- RECENTLY-UPDATED:END -->"
+          )
+
+          with open("README.md", "r", encoding="utf-8") as f:
+              content = f.read()
+
+          updated = re.sub(
+              r"<!-- RECENTLY-UPDATED:START -->.*?<!-- RECENTLY-UPDATED:END -->",
+              block,
+              content,
+              flags=re.DOTALL,
+          )
+          if updated != content:
+              with open("README.md", "w", encoding="utf-8") as f:
+                  f.write(updated)
+          EOF
+
+      - name: Commit changes if updated
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --quiet README.md || (git add README.md && git commit -m "chore: refresh recently updated repositories" && git push)

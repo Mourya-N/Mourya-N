@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 220" width="1200" height="220" role="img" aria-label="Mourya N — Software Development Engineer, Full Stack and AI Systems">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070A10"/>
+      <stop offset="55%" stop-color="#0B111D"/>
+      <stop offset="100%" stop-color="#0F172A"/>
+    </linearGradient>
+
+    <radialGradient id="cyanGlow" cx="22%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#070A10" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="violetGlow" cx="84%" cy="75%" r="50%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#070A10" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="35%" stop-color="#22D3EE" stop-opacity="0.45"/>
+      <stop offset="70%" stop-color="#8B5CF6" stop-opacity="0.40"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+
+    <linearGradient id="accentBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#22D3EE" stop-opacity="0.85"/>
+      <stop offset="65%" stop-color="#3B82F6" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="65%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#BAE6FD"/>
+    </linearGradient>
+
+    <pattern id="subtleGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" stroke-width="0.6" stroke-opacity="0.07"/>
+    </pattern>
+
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="1198" height="218" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .pulse-dot {
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+    .beam-slide {
+      animation: beam 6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    @keyframes beam {
+      0%, 100% { transform: translateX(-180px); opacity: 0.55; }
+      50% { transform: translateX(180px); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-dot, .beam-slide {
+        animation: none;
+        transform: none;
+        opacity: 0.9;
+      }
+    }
+  </style>
+
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="1200" height="220" fill="url(#bgGrad)"/>
+    <rect x="0" y="0" width="1200" height="220" fill="url(#subtleGrid)"/>
+    <rect x="0" y="0" width="1200" height="220" fill="url(#cyanGlow)"/>
+    <rect x="0" y="0" width="1200" height="220" fill="url(#violetGlow)"/>
+
+    <circle cx="1060" cy="-40" r="240" fill="none" stroke="#22D3EE" stroke-opacity="0.06" stroke-width="1"/>
+    <circle cx="1060" cy="-40" r="320" fill="none" stroke="#8B5CF6" stroke-opacity="0.05" stroke-width="1"/>
+
+    <g transform="translate(44, 30)">
+      <rect x="0" y="0" width="176" height="26" rx="13" fill="#0F172A" fill-opacity="0.85" stroke="#1E293B" stroke-width="1"/>
+      <circle cx="16" cy="13" r="3.5" fill="#22D3EE" class="pulse-dot"/>
+      <text x="28" y="17" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" letter-spacing="1.2" fill="#94A3B8">BENGALURU, INDIA</text>
+    </g>
+
+    <g transform="translate(918, 30)">
+      <rect x="0" y="0" width="238" height="26" rx="13" fill="#0F172A" fill-opacity="0.85" stroke="#1E293B" stroke-width="1"/>
+      <text x="119" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="500" letter-spacing="1.1" fill="#7DD3FC">FULL STACK · AI SYSTEMS</text>
+    </g>
+
+    <text x="600" y="122" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.4" fill="url(#nameGrad)">Mourya N</text>
+
+    <text x="600" y="162" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Helvetica, Arial, sans-serif" font-size="18" font-weight="500" letter-spacing="0.5" fill="#38BDF8">Software Development Engineer  |  Full Stack  |  AI Systems</text>
+
+    <rect x="260" y="217" width="680" height="2" fill="url(#accentBeam)" class="beam-slide"/>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="218" rx="16" fill="none" stroke="url(#borderGrad)" stroke-width="1"/>
+</svg>

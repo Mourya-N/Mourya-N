@@ -3,29 +3,30 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Mourya N — Portfolio</title>
+<title>Mourya N — Software Development Engineer | Full Stack &amp; AI Systems</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg: #020408;
-  --surface: rgba(13,20,30,0.85);
-  --surface2: rgba(20,30,45,0.7);
-  --border: rgba(0,245,255,0.15);
-  --border-bright: rgba(0,245,255,0.45);
-  --cyan: #00F5FF;
-  --cyan-dim: #00C9FF;
-  --cyan-glow: rgba(0,245,255,0.25);
-  --purple: #7B2FFF;
-  --purple-glow: rgba(123,47,255,0.25);
+  --bg: #04070d;
+  --surface: rgba(11, 17, 29, 0.86);
+  --surface2: rgba(15, 23, 42, 0.78);
+  --border: rgba(34, 211, 238, 0.14);
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-bright: rgba(34, 211, 238, 0.45);
+  --cyan: #22d3ee;
+  --cyan-dim: #38bdf8;
+  --cyan-glow: rgba(34, 211, 238, 0.2);
+  --purple: #8b5cf6;
+  --purple-glow: rgba(139, 92, 246, 0.22);
   --text: #e2e8f0;
-  --text-muted: #64748b;
-  --green: #00FF87;
-  --font-mono: 'Fira Code', monospace;
-  --font-sans: 'Outfit', sans-serif;
+  --text-muted: #94a3b8;
+  --green: #34d399;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 html { scroll-behavior: smooth; }
@@ -36,10 +37,17 @@ body {
   font-family: var(--font-sans);
   min-height: 100vh;
   overflow-x: hidden;
+  line-height: 1.55;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
 }
 
 /* ════════════════════════════════════════════
-   CANVAS STARFIELD
+   CANVAS STARFIELD & AMBIENT ORBS
 ════════════════════════════════════════════ */
 #starfield {
   position: fixed;
@@ -48,9 +56,6 @@ body {
   pointer-events: none;
 }
 
-/* ════════════════════════════════════════════
-   FLOATING ORBS
-════════════════════════════════════════════ */
 .orbs {
   position: fixed;
   inset: 0;
@@ -61,40 +66,49 @@ body {
 .orb {
   position: absolute;
   border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.18;
+  filter: blur(90px);
+  opacity: 0.14;
   animation: float-orb linear infinite;
 }
-.orb-1 { width:500px; height:500px; background: var(--cyan); top:-100px; left:-150px; animation-duration:18s; }
-.orb-2 { width:400px; height:400px; background: var(--purple); bottom:-100px; right:-100px; animation-duration:22s; animation-delay:-8s; }
-.orb-3 { width:300px; height:300px; background: #ff2d78; top:40%; left:60%; animation-duration:15s; animation-delay:-4s; }
+.orb-1 { width: 520px; height: 520px; background: var(--cyan); top: -120px; left: -160px; animation-duration: 20s; }
+.orb-2 { width: 440px; height: 440px; background: var(--purple); bottom: -120px; right: -120px; animation-duration: 24s; animation-delay: -8s; }
+.orb-3 { width: 300px; height: 300px; background: #3b82f6; top: 45%; left: 62%; animation-duration: 17s; animation-delay: -4s; }
 
 @keyframes float-orb {
-  0%   { transform: translate(0,0) scale(1); }
-  33%  { transform: translate(40px,-30px) scale(1.05); }
-  66%  { transform: translate(-20px,50px) scale(0.95); }
-  100% { transform: translate(0,0) scale(1); }
+  0%   { transform: translate(0, 0) scale(1); }
+  33%  { transform: translate(36px, -28px) scale(1.05); }
+  66%  { transform: translate(-20px, 44px) scale(0.95); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+.cursor-glow {
+  position: fixed;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  transition: opacity .3s;
 }
 
 /* ════════════════════════════════════════════
-   LAYOUT
+   LAYOUT & SURFACES
 ════════════════════════════════════════════ */
 .wrapper {
   position: relative;
   z-index: 1;
-  max-width: 1060px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 48px 20px 80px;
+  padding: 40px 20px 72px;
 }
 
-/* ════════════════════════════════════════════
-   GLASS PANEL (base card)
-════════════════════════════════════════════ */
 .glass {
   background: var(--surface);
-  backdrop-filter: blur(24px) saturate(180%);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid var(--border);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid var(--border-subtle);
   border-radius: 20px;
 }
 
@@ -107,539 +121,674 @@ body {
   border-radius: 24px;
   margin-bottom: 28px;
   border: 1px solid var(--border-bright);
-  box-shadow: 0 0 60px rgba(0,245,255,0.08), inset 0 0 60px rgba(0,245,255,0.03);
+  box-shadow: 0 0 60px rgba(34, 211, 238, 0.08), inset 0 0 50px rgba(34, 211, 238, 0.03);
 }
 
-/* CSS banner replaces old img */
 .hero-banner-wrap {
   position: relative;
   width: 100%;
-  height: 200px;
+  min-height: 210px;
+  padding: 28px 32px;
   overflow: hidden;
   border-radius: 24px 24px 0 0;
+  background:
+    radial-gradient(circle at 20% 22%, rgba(34, 211, 238, 0.16), transparent 50%),
+    radial-gradient(circle at 85% 78%, rgba(139, 92, 246, 0.16), transparent 48%),
+    linear-gradient(135deg, #070a10 0%, #0b111d 55%, #0f172a 100%);
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
 }
-.banner-wave {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-/* subtle dot-grid scanlines */
+
 .banner-grid {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(0,245,255,0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0,245,255,0.04) 1px, transparent 1px);
+    linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
   background-size: 40px 40px;
-  animation: grid-scroll 8s linear infinite;
+  pointer-events: none;
 }
-@keyframes grid-scroll {
-  to { background-position: 40px 40px; }
+
+.banner-top-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
+
+.banner-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid #1e293b;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+}
+
+.banner-pill-accent {
+  color: #7dd3fc;
+}
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+  animation: pulse-dot 2.6s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.45; transform: scale(0.95); }
+  50%      { opacity: 1; transform: scale(1.1); }
+}
+
 .banner-text-wrap {
   position: relative;
   z-index: 2;
   text-align: center;
+  margin: 18px 0 8px;
 }
-/* banner name — same shimmer as old .hero-name */
+
 .banner-name {
   font-family: var(--font-sans);
-  font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+  font-size: clamp(2.4rem, 5.5vw, 3.6rem);
   font-weight: 900;
-  letter-spacing: 4px;
-  background: linear-gradient(135deg, #fff 0%, var(--cyan) 45%, var(--purple) 80%, #fff 100%);
-  background-size: 300% 300%;
+  letter-spacing: -1px;
+  background: linear-gradient(90deg, #f8fafc 0%, #e2e8f0 55%, #bae6fd 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  animation: shimmer-banner 5s ease infinite;
-  text-shadow: none;
-  cursor: default;
-  filter: drop-shadow(0 0 20px rgba(0,245,255,0.4));
   line-height: 1.1;
   margin-bottom: 10px;
 }
-@keyframes shimmer-banner {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
+
 .banner-desc {
-  font-size: clamp(11px, 1.4vw, 15px);
-  color: rgba(255,255,255,0.6);
-  letter-spacing: 1.5px;
-  font-weight: 400;
-  font-family: var(--font-mono);
+  font-size: clamp(13px, 1.5vw, 17px);
+  color: var(--cyan-dim);
+  letter-spacing: 0.4px;
+  font-weight: 500;
 }
 
 .hero-content {
   position: relative;
-  padding: 0 40px 40px;
+  padding: 18px 36px 36px;
   text-align: center;
 }
 
-/* Avatar — free-floating person, NO circle */
 .avatar-container {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  margin-top: 10px;
-  margin-bottom: 24px;
-  height: 400px;
+  margin: 4px auto 20px;
+  height: 290px;
 }
-/* wide soft gradient glow behind the person */
+
 .avatar-container::before {
   content: '';
   position: absolute;
-  bottom: 0; left: 50%;
+  bottom: 0;
+  left: 50%;
   transform: translateX(-50%);
-  width: 480px;
-  height: 300px;
+  width: 380px;
+  height: 240px;
   background: radial-gradient(ellipse 70% 60% at 50% 100%,
-    rgba(0,245,255,0.28) 0%,
-    rgba(123,47,255,0.18) 45%,
+    rgba(34, 211, 238, 0.25) 0%,
+    rgba(139, 92, 246, 0.16) 48%,
     transparent 75%);
   filter: blur(24px);
-  animation: aura-pulse 4s ease-in-out infinite;
   z-index: 0;
   pointer-events: none;
 }
-/* second, slower color-shift layer */
-.avatar-container::after {
-  content: '';
-  position: absolute;
-  bottom: 20px; left: 50%;
-  transform: translateX(-50%);
-  width: 320px;
-  height: 180px;
-  background: radial-gradient(ellipse, rgba(255,45,120,0.14) 0%, transparent 70%);
-  filter: blur(32px);
-  animation: aura-pulse 6s ease-in-out infinite reverse;
-  z-index: 0;
-  pointer-events: none;
-}
-@keyframes aura-spin {
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-@keyframes aura-pulse {
-  0%, 100% { opacity: 0.7; transform: translateX(-50%) scale(1); }
-  50%       { opacity: 1;   transform: translateX(-50%) scale(1.08); }
-}
-/* The person image itself */
+
 .avatar-img {
   position: relative;
   z-index: 2;
-  height: 400px;
+  height: 290px;
   width: auto;
   object-fit: contain;
   object-position: bottom center;
   display: block;
-  /* subtle glow around the cutout */
   filter:
-    drop-shadow(0 0 18px rgba(0,245,255,0.55))
-    drop-shadow(0 0 45px rgba(123,47,255,0.30))
-    drop-shadow(0 8px 32px rgba(0,0,0,0.6));
-  transition: filter 0.4s ease, transform 0.5s cubic-bezier(.23,1,.32,1);
+    drop-shadow(0 0 18px rgba(34, 211, 238, 0.45))
+    drop-shadow(0 0 40px rgba(139, 92, 246, 0.25));
+  transition: transform 0.45s cubic-bezier(.23, 1, .32, 1), filter 0.35s ease;
 }
+
 .avatar-img:hover {
+  transform: translateY(-4px) scale(1.02);
   filter:
-    drop-shadow(0 0 28px rgba(0,245,255,0.8))
-    drop-shadow(0 0 60px rgba(123,47,255,0.5))
-    drop-shadow(0 8px 32px rgba(0,0,0,0.6));
-  transform: translateY(-6px) scale(1.03);
+    drop-shadow(0 0 26px rgba(34, 211, 238, 0.7))
+    drop-shadow(0 0 55px rgba(139, 92, 246, 0.4));
 }
 
-/* hero name */
-.hero-name {
-  font-size: clamp(2.2rem, 5vw, 3.4rem);
-  font-weight: 900;
-  background: linear-gradient(135deg, #fff 0%, var(--cyan) 50%, var(--purple) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  letter-spacing: -1px;
-  line-height: 1.1;
-  margin-bottom: 8px;
-  text-shadow: none;
-  animation: text-shimmer 4s ease infinite;
-  background-size: 200%;
+.typing-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
 }
-@keyframes text-shimmer {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+.typing-wrap img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
 }
 
-.hero-sub {
-  font-size: 1rem;
-  color: var(--text-muted);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 20px;
-  font-weight: 500;
-}
-
-/* typing */
-.typing-wrap { display:flex; justify-content:center; margin-bottom:28px; }
-.typing-wrap img { max-width:100%; border-radius:8px; }
-
-/* social badges */
 .badges {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
 }
+
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 8px 18px;
+  gap: 8px;
+  padding: 9px 18px;
   border-radius: 10px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   text-decoration: none;
-  letter-spacing: .5px;
-  transition: all .25s cubic-bezier(.23,1,.32,1);
-  position: relative;
-  overflow: hidden;
+  letter-spacing: 0.3px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
   border: 1px solid transparent;
 }
-.badge::before {
-  content:'';
-  position:absolute;
-  inset:0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
-  opacity:0;
-  transition: opacity .25s;
+.badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
 }
-.badge:hover::before { opacity:1; }
-.badge:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
-.badge svg { width:15px; height:15px; fill:currentColor; flex-shrink:0; }
-.badge-portfolio { background:#00F5FF; color:#000; box-shadow:0 4px 16px rgba(0,245,255,.3); }
-.badge-linkedin  { background:#0A66C2; color:#fff; box-shadow:0 4px 16px rgba(10,102,194,.3); }
-.badge-github    { background:rgba(33,38,45,0.9); color:#fff; border-color:rgba(255,255,255,.15); }
-.badge-twitter   { background:#000; color:#fff; border-color:rgba(255,255,255,.12); }
-.badge-email     { background:#D14836; color:#fff; box-shadow:0 4px 16px rgba(209,72,54,.3); }
+.badge svg { width: 15px; height: 15px; fill: currentColor; flex-shrink: 0; }
+.badge-portfolio { background: #0b111d; color: var(--cyan); border-color: rgba(34, 211, 238, 0.35); }
+.badge-linkedin  { background: #0a66c2; color: #fff; }
+.badge-github    { background: #0f172a; color: #f8fafc; border-color: rgba(148, 163, 184, 0.25); }
+.badge-twitter   { background: #090d16; color: #f8fafc; border-color: rgba(148, 163, 184, 0.2); }
+.badge-email     { background: #d14836; color: #fff; }
 
 /* ════════════════════════════════════════════
-   SECTION LAYOUT
+   SECTIONS & DIVIDERS
 ════════════════════════════════════════════ */
 section {
-  margin-bottom: 24px;
+  margin-bottom: 28px;
   opacity: 0;
-  transform: translateY(40px);
-  transition: opacity .7s ease, transform .7s cubic-bezier(.23,1,.32,1);
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.23, 1, .32, 1);
 }
 section.visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* ════════════════════════════════════════════
-   NEON DIVIDER
-════════════════════════════════════════════ */
 .neon-divider {
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--purple), var(--cyan), var(--purple), transparent);
-  margin: 32px 0;
-  border-radius: 2px;
-  position: relative;
-  overflow: visible;
-}
-.neon-divider::after {
-  content: '';
-  position: absolute;
-  inset: -4px 20%;
-  background: inherit;
-  filter: blur(8px);
-  opacity: .5;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(30, 41, 59, 0.8), rgba(34, 211, 238, 0.55), rgba(139, 92, 246, 0.45), transparent);
+  margin: 34px 0;
 }
 
-/* ════════════════════════════════════════════
-   SECTION HEADER
-════════════════════════════════════════════ */
+.sec-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
 .sec-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-  font-size: 1.15rem;
+  gap: 10px;
+  font-size: 1.2rem;
   font-weight: 800;
-  letter-spacing: -.3px;
+  letter-spacing: -0.2px;
+  flex: 1;
 }
 .sec-header::after {
-  content:'';
-  flex:1;
-  height:1px;
+  content: '';
+  flex: 1;
+  height: 1px;
   background: linear-gradient(90deg, var(--border-bright), transparent);
 }
 .sec-icon {
-  font-size: 1.3rem;
-  filter: drop-shadow(0 0 8px var(--cyan));
+  font-size: 1.25rem;
 }
 
 /* ════════════════════════════════════════════
    WHOAMI YAML CARD
 ════════════════════════════════════════════ */
 .yaml-card {
-  padding: 28px 32px;
+  padding: 24px 30px;
   font-family: var(--font-mono);
-  font-size: 13.5px;
-  line-height: 2;
+  font-size: 13px;
+  line-height: 1.95;
   text-align: left;
   position: relative;
-  overflow: hidden;
+  overflow-x: auto;
+  border-top: 1px solid var(--border);
+  border-radius: 0 0 20px 20px;
 }
 .yaml-card::before {
   content: '';
   position: absolute;
-  top: 0; left: 0;
+  top: 0;
+  left: 0;
   width: 3px;
   height: 100%;
   background: linear-gradient(180deg, var(--cyan), var(--purple));
-  border-radius: 3px 0 0 3px;
 }
-/* scanline effect */
-.yaml-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    transparent,
-    transparent 2px,
-    rgba(0,245,255,0.012) 2px,
-    rgba(0,245,255,0.012) 4px
-  );
-  pointer-events: none;
-}
-.yk  { color: #79c0ff; }
-.ys  { color: #a5d6ff; }
-.ya  { color: #ffa657; }
-.yc  { color: #6e7681; }
-.yp  { color: var(--cyan); font-weight:600; }
+.yk  { color: #7dd3fc; }
+.ys  { color: #cbd5e1; }
+.ya  { color: #fbbf24; }
+.yc  { color: #64748b; }
+.yp  { color: var(--cyan); font-weight: 600; }
 
 /* ════════════════════════════════════════════
    TECH STACK
 ════════════════════════════════════════════ */
 .stack-grid {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
 .stack-group {
-  padding: 20px 24px;
+  padding: 20px 22px;
   text-align: center;
-  transition: all .3s ease;
-  position: relative;
-  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
 .stack-group:hover {
   border-color: var(--border-bright);
-  box-shadow: 0 0 30px var(--cyan-glow);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), 0 0 24px var(--cyan-glow);
   transform: translateY(-2px);
 }
-.stack-group::before {
-  content:'';
-  position:absolute;
-  inset:0;
-  background: radial-gradient(ellipse at top, rgba(0,245,255,0.06), transparent 60%);
-  opacity:0;
-  transition: opacity .3s;
-}
-.stack-group:hover::before { opacity:1; }
 .stack-label {
   display: inline-block;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
   color: var(--cyan);
-  background: rgba(0,245,255,0.08);
-  border: 1px solid rgba(0,245,255,0.25);
-  border-radius: 30px;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  border-radius: 999px;
   padding: 3px 14px;
   margin-bottom: 14px;
 }
-.stack-group img { display:block; margin:0 auto; height:44px; }
+.stack-group img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: 44px;
+}
+.stack-sub {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
 
-/* ════════════════════════════════════════════
-   TWO-COL CARDS (CS + Engineering)
-════════════════════════════════════════════ */
-.two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
 .col-card {
-  padding: 24px;
-  text-align: left;
-  transition: all .35s cubic-bezier(.23,1,.32,1);
-  transform-style: preserve-3d;
+  padding: 22px 24px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
 }
 .col-card:hover {
   border-color: var(--border-bright);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 24px var(--cyan-glow);
-  transform: perspective(600px) rotateX(-3deg) translateY(-4px);
+  transform: translateY(-2px);
 }
 .col-card h3 {
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 700;
   color: var(--cyan);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
-.col-card ul { list-style:none; display:flex; flex-direction:column; gap:8px; }
+.col-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 .col-card ul li {
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--text);
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  transition: background .2s;
 }
-.col-card ul li:hover { background: rgba(0,245,255,0.05); }
 .col-card ul li::before {
   content: '▹';
   color: var(--cyan);
-  font-size: 11px;
   flex-shrink: 0;
 }
 
 /* ════════════════════════════════════════════
-   EXPERIENCE CARD — 3D TILT
+   FLAGSHIP SPOTLIGHT + PROJECTS FILTER
 ════════════════════════════════════════════ */
-.exp-card {
-  padding: 28px 32px;
-  text-align: left;
+.flagship-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  padding: 20px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.flagship-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--cyan);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45), 0 0 32px var(--cyan-glow);
+}
+.flagship-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+.flagship-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.flagship-copy {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  max-width: 780px;
+}
+.flagship-copy strong { color: #f8fafc; }
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filter-btn {
+  appearance: none;
+  background: var(--surface2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.filter-btn:hover {
+  color: #f8fafc;
+  border-color: var(--border-bright);
+}
+.filter-btn[aria-pressed="true"] {
+  background: rgba(34, 211, 238, 0.14);
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.sync-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  color: #ddd6fe;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.sync-btn:hover {
+  background: rgba(139, 92, 246, 0.25);
+  border-color: var(--purple);
+}
+.sync-btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.project-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
   position: relative;
   overflow: hidden;
-  transform-style: preserve-3d;
-  cursor: default;
-  transition: box-shadow .3s;
+  transition: transform 0.28s cubic-bezier(.23, 1, .32, 1), border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.exp-card:hover {
-  box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 40px var(--cyan-glow);
+.project-card[hidden] {
+  display: none;
+}
+.project-card:hover {
+  border-color: var(--border-bright);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45), 0 0 26px var(--cyan-glow);
+  transform: translateY(-4px);
+}
+.proj-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.proj-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.proj-svg-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+}
+.project-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: -0.2px;
+}
+.proj-meta-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid var(--border-subtle);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  color: #7dd3fc;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+.project-card p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+.proj-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.proj-links {
+  display: flex;
+  gap: 12px;
+}
+.proj-link {
+  color: var(--cyan);
+  text-decoration: none;
+  font-weight: 600;
+}
+.proj-link:hover {
+  text-decoration: underline;
+}
+
+/* ════════════════════════════════════════════
+   RECENTLY ACTIVE TABLE
+════════════════════════════════════════════ */
+.recent-wrap {
+  margin-top: 22px;
+  overflow-x: auto;
+}
+.recent-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.recent-table th {
+  text-align: left;
+  padding: 13px 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--cyan);
+  border-bottom: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.55);
+}
+.recent-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+  color: var(--text-muted);
+  vertical-align: middle;
+}
+.recent-table tr:last-child td { border-bottom: none; }
+.recent-table tr:hover td { background: rgba(34, 211, 238, 0.03); }
+.recent-table a {
+  color: #f8fafc;
+  font-weight: 600;
+  text-decoration: none;
+}
+.recent-table a:hover { color: var(--cyan); text-decoration: underline; }
+.lang-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #bae6fd;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+.sync-status {
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* ════════════════════════════════════════════
+   EXPERIENCE
+════════════════════════════════════════════ */
+.exp-card {
+  padding: 24px 28px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 16px;
 }
 .exp-card::after {
-  content:'';
-  position:absolute;
-  top:0; left:0;
-  width:3px; height:100%;
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
   background: linear-gradient(180deg, var(--cyan), var(--purple));
 }
 .exp-title {
   font-family: var(--font-mono);
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--cyan);
-  margin-bottom: 6px;
-  text-shadow: 0 0 20px rgba(0,245,255,.5);
+  margin-bottom: 4px;
 }
 .exp-company {
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--text-muted);
-  margin-bottom: 4px;
+  margin-bottom: 10px;
   font-family: var(--font-mono);
 }
 .exp-date {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 11.5px;
   color: var(--cyan);
-  background: rgba(0,245,255,0.08);
-  border: 1px solid rgba(0,245,255,0.2);
-  padding: 2px 10px;
-  border-radius: 20px;
-  margin-bottom: 18px;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  padding: 3px 12px;
+  border-radius: 999px;
 }
-.diff-block {
-  background: rgba(0,0,0,0.4);
-  border-radius: 10px;
-  padding: 16px 20px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  line-height: 2;
-  border: 1px solid rgba(0,255,135,0.1);
-}
-.diff-add {
-  color: var(--green);
+.exp-bullets {
+  list-style: none;
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
 }
-.diff-add::before {
-  content: '+';
+.exp-bullets li {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  display: flex;
+  gap: 8px;
+}
+.exp-bullets li::before {
+  content: '→';
   color: var(--green);
-  flex-shrink:0;
-  opacity:.7;
+  flex-shrink: 0;
 }
 
 /* ════════════════════════════════════════════
-   PROJECT CARDS — 3D HOVER
-════════════════════════════════════════════ */
-.project-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-.project-card {
-  padding: 26px;
-  text-align: left;
-  position: relative;
-  overflow: hidden;
-  transform-style: preserve-3d;
-  transition: all .4s cubic-bezier(.23,1,.32,1);
-  cursor: default;
-}
-.project-card:hover {
-  border-color: var(--border-bright);
-  box-shadow:
-    0 30px 60px rgba(0,0,0,0.5),
-    0 0 40px var(--cyan-glow),
-    inset 0 0 40px rgba(0,245,255,0.03);
-  transform: perspective(800px) rotateX(-4deg) rotateY(3deg) translateY(-6px) scale(1.02);
-}
-/* shimmer sweep on hover */
-.project-card::before {
-  content:'';
-  position:absolute;
-  top:-100%; left:-100%;
-  width:60%; height:300%;
-  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.06) 50%, transparent 70%);
-  transform: rotate(0deg);
-  transition: all .6s ease;
-  pointer-events:none;
-}
-.project-card:hover::before { top:0; left:100%; }
-.project-card .proj-icon {
-  font-size: 2rem;
-  margin-bottom: 12px;
-  display: block;
-  filter: drop-shadow(0 0 12px var(--cyan));
-}
-.project-card h3 {
-  font-size: 15.5px;
-  font-weight: 800;
-  color: #fff;
-  margin-bottom: 12px;
-  letter-spacing: -.3px;
-}
-.tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
-.tag {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  background: rgba(0,245,255,0.07);
-  border: 1px solid rgba(0,245,255,0.2);
-  color: var(--cyan-dim);
-  padding: 3px 10px;
-  border-radius: 6px;
-  letter-spacing: .3px;
-  transition: all .2s;
-}
-.tag:hover { background: rgba(0,245,255,0.15); border-color: var(--cyan); }
-.project-card p { font-size:13px; color:var(--text-muted); line-height:1.7; }
-
-/* ════════════════════════════════════════════
-   STATS SECTION
+   STATS & SIGNALS & EDUCATION
 ════════════════════════════════════════════ */
 .stats-wrap {
   display: flex;
@@ -648,299 +797,182 @@ section.visible {
   flex-wrap: wrap;
   margin-bottom: 16px;
 }
-.stats-wrap img {
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  transition: all .3s ease;
-  filter: brightness(0.95);
-}
-.stats-wrap img:hover {
-  border-color: var(--border-bright);
-  filter: brightness(1.05);
-  box-shadow: 0 0 24px var(--cyan-glow);
-  transform: translateY(-3px);
-}
+.stats-wrap img,
 .stats-full img {
-  width: 100%;
   border-radius: 12px;
-  border: 1px solid var(--border);
-  transition: all .3s ease;
+  border: 1px solid var(--border-subtle);
+  max-width: 100%;
 }
-.stats-full img:hover {
-  border-color: var(--border-bright);
-  box-shadow: 0 0 24px var(--cyan-glow);
-}
+.stats-full img { width: 100%; }
 
-/* ════════════════════════════════════════════
-   CERTS & SIGNALS
-════════════════════════════════════════════ */
 .certs-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  margin-bottom: 24px;
+  margin-bottom: 22px;
 }
 .cert-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 500;
-  padding: 7px 16px;
-  border-radius: 100px;
-  border: 1px solid var(--border);
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
   background: var(--surface2);
   color: var(--text);
-  transition: all .25s;
-  cursor: default;
 }
-.cert-pill:hover {
-  border-color: var(--border-bright);
-  background: rgba(0,245,255,0.06);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-}
-.cert-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.cert-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 
 .signal-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
-  margin-top: 8px;
 }
 .signal-item {
-  padding: 14px 18px;
-  border-radius: 12px;
+  padding: 16px 18px;
+  border-radius: 14px;
   background: var(--surface2);
-  border: 1px solid var(--border);
-  transition: all .3s ease;
-}
-.signal-item:hover {
-  border-color: var(--border-bright);
-  box-shadow: 0 0 20px var(--cyan-glow);
-  transform: translateY(-2px);
+  border: 1px solid var(--border-subtle);
 }
 .signal-item .s-label {
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
   color: var(--cyan);
   margin-bottom: 4px;
   font-family: var(--font-mono);
 }
 .signal-item .s-val {
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--text);
-  line-height: 1.5;
 }
 
-/* ════════════════════════════════════════════
-   EDUCATION CARD
-════════════════════════════════════════════ */
 .edu-card {
-  padding: 32px;
+  padding: 28px;
   text-align: center;
-  max-width: 620px;
-  margin: 0 auto;
-  position: relative;
-  overflow: hidden;
-}
-.edu-card::before {
-  content:'🎓';
-  position:absolute;
-  font-size:8rem;
-  opacity:.04;
-  top:50%; left:50%;
-  transform: translate(-50%,-50%);
-  pointer-events:none;
-  filter: blur(2px);
+  max-width: 640px;
+  margin: 0 auto 28px;
 }
 .edu-card h3 {
   font-size: 1.2rem;
   font-weight: 800;
-  color: #fff;
-  margin-bottom: 8px;
+  color: #f8fafc;
+  margin-bottom: 6px;
 }
-.edu-inst { font-size:13px; color:var(--text-muted); margin-bottom:12px; }
+.edu-inst { font-size: 13.5px; color: var(--text-muted); margin-bottom: 12px; }
 .edu-meta {
   font-family: var(--font-mono);
   font-size: 12px;
   display: inline-flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   color: var(--cyan);
-  background: rgba(0,245,255,0.06);
-  border: 1px solid rgba(0,245,255,0.2);
-  padding: 6px 20px;
-  border-radius: 100px;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  padding: 6px 18px;
+  border-radius: 999px;
 }
 
-/* ════════════════════════════════════════════
-   QUOTE
-════════════════════════════════════════════ */
-.quote-block {
-  text-align: center;
-  margin: 36px auto;
-  max-width: 560px;
-  position: relative;
-}
-.quote-block::before {
-  content: '"';
-  font-size: 6rem;
-  line-height: .8;
-  color: var(--cyan);
-  opacity: .12;
-  position: absolute;
-  top: -10px; left: 0;
-  font-family: Georgia, serif;
-}
-.quote-block p {
-  font-size: 1.05rem;
-  font-style: italic;
-  color: var(--text-muted);
-  position: relative;
-  z-index: 1;
-  line-height: 1.7;
-}
-.quote-block p span { color: var(--cyan); font-style: normal; font-weight: 600; }
-
-/* ════════════════════════════════════════════
-   FOOTER
-════════════════════════════════════════════ */
-.footer-banner { margin-top: 12px; border-radius: 0 0 20px 20px; overflow:hidden; }
-.footer-banner img { width:100%; display:block; }
-
-/* ════════════════════════════════════════════
-   RESPONSIVE
-════════════════════════════════════════════ */
-@media (max-width: 640px) {
-  .hero-content { padding: 0 20px 32px; }
-  .two-col, .project-grid, .signal-grid { grid-template-columns: 1fr; }
-  .stats-wrap { flex-direction: column; align-items: center; }
-  .yaml-card { padding: 20px 20px; font-size: 12px; }
+.footer-banner img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
 }
 
-/* ════════════════════════════════════════════
-   SCROLLBAR
-════════════════════════════════════════════ */
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--purple); }
+@media (max-width: 720px) {
+  .hero-content { padding: 14px 20px 28px; }
+  .stack-grid, .two-col, .project-grid, .signal-grid { grid-template-columns: 1fr; }
+  .avatar-container, .avatar-img { height: 220px; }
+}
 
-/* ════════════════════════════════════════════
-   CURSOR GLOW
-════════════════════════════════════════════ */
-.cursor-glow {
-  position: fixed;
-  width: 300px;
-  height: 300px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(0,245,255,0.06) 0%, transparent 70%);
-  pointer-events: none;
-  transform: translate(-50%, -50%);
-  z-index: 0;
-  transition: opacity .3s;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .orb, .pulse-dot { animation: none !important; }
+  section { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .project-card, .stack-group, .col-card, .badge, .avatar-img, .flagship-card { transition: none !important; }
+  .cursor-glow { display: none; }
 }
 </style>
 </head>
 <body>
 
-<!-- Cursor glow tracker -->
-<div class="cursor-glow" id="cursorGlow"></div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<canvas id="starfield" aria-hidden="true"></canvas>
 
-<!-- Particle starfield -->
-<canvas id="starfield"></canvas>
-
-<!-- Floating orbs -->
-<div class="orbs">
+<div class="orbs" aria-hidden="true">
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
   <div class="orb orb-3"></div>
 </div>
 
-<div class="wrapper">
+<main class="wrapper">
 
   <!-- ═══════════════ HERO ═══════════════ -->
-  <div class="hero glass">
-    <!-- CSS-animated banner with glitch name at top -->
+  <header class="hero glass">
     <div class="hero-banner-wrap">
-      <!-- wave SVG background -->
-      <svg class="banner-wave" viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="bannerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#0F2027"/>
-            <stop offset="50%" stop-color="#2C5364"/>
-            <stop offset="100%" stop-color="#00C9FF" stop-opacity="0.6"/>
-          </linearGradient>
-        </defs>
-        <rect width="1440" height="200" fill="url(#bannerGrad)"/>
-        <path d="M0,160 C360,200 1080,120 1440,160 L1440,200 L0,200 Z" fill="rgba(0,245,255,0.07)"/>
-        <path d="M0,180 C480,150 960,200 1440,175 L1440,200 L0,200 Z" fill="rgba(123,47,255,0.06)"/>
-      </svg>
-      <!-- animated grid lines -->
       <div class="banner-grid"></div>
-      <!-- the animated name -->
+      <div class="banner-top-bar">
+        <span class="banner-pill"><span class="pulse-dot"></span> BENGALURU, INDIA</span>
+        <span class="banner-pill banner-pill-accent">FULL STACK · AI SYSTEMS</span>
+      </div>
       <div class="banner-text-wrap">
-        <div class="banner-name" id="bannerName">MOURYA N</div>
-        <div class="banner-desc">Software Development Engineer &nbsp;|&nbsp; Full Stack &nbsp;|&nbsp; AI</div>
+        <h1 class="banner-name">Mourya N</h1>
+        <p class="banner-desc">Software Development Engineer &nbsp;|&nbsp; Full Stack &nbsp;|&nbsp; AI Systems</p>
       </div>
     </div>
 
     <div class="hero-content">
       <div class="avatar-container">
-        <img class="avatar-img" id="avatarRing"
-          src="./assets/profile_nobg.png"
-          alt="Mourya N"
-          onerror="this.src='./assets/profile.png'"/>
+        <img class="avatar-img" id="avatarRing" src="./assets/profile_nobg.png" alt="Mourya N portrait"/>
       </div>
-
-
 
       <div class="typing-wrap">
-        <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=800&color=00F5FF&center=true&vCenter=true&width=640&lines=Building+Scalable+Backend+Systems+%F0%9F%9A%80;Java+%7C+Spring+Boot+%7C+Microservices;React.js+%7C+Next.js+%7C+REST+APIs;Turning+Ideas+Into+Production-Grade+Code" alt="Typing"/>
+        <img src="./assets/typing-status.svg" alt="Building LAVRAY, OmniRAG, and NOVAPAY"/>
       </div>
 
-      <div class="badges">
-        <a href="https://mourya-n.vercel.app/" target="_blank" class="badge badge-portfolio" id="badge-portfolio">
-          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+      <nav class="badges" aria-label="Social and portfolio links">
+        <a href="https://mourya-n.vercel.app/" target="_blank" rel="noopener noreferrer" class="badge badge-portfolio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
           Portfolio
         </a>
-        <a href="https://www.linkedin.com/in/mourya-n/" target="_blank" class="badge badge-linkedin" id="badge-linkedin">
-          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        <a href="https://www.linkedin.com/in/mourya-n/" target="_blank" rel="noopener noreferrer" class="badge badge-linkedin">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
           LinkedIn
         </a>
-        <a href="https://github.com/mourya-n" class="badge badge-github" id="badge-github">
-          <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        <a href="https://github.com/Mourya-N" target="_blank" rel="noopener noreferrer" class="badge badge-github">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
           GitHub
         </a>
-        <a href="https://x.com/MouryaN23" target="_blank" class="badge badge-twitter" id="badge-twitter">
-          <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          Twitter
+        <a href="https://x.com/MouryaN23" target="_blank" rel="noopener noreferrer" class="badge badge-twitter">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.259 5.63 5.905-5.63zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          X / Twitter
         </a>
-        <a href="mailto:nmourya189@gmail.com" target="_blank" class="badge badge-email" id="badge-email">
-          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <a href="mailto:nmourya189@gmail.com" class="badge badge-email">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
           Email
         </a>
-      </div>
+      </nav>
     </div>
-  </div>
+  </header>
 
   <!-- ═══════════════ WHOAMI ═══════════════ -->
-  <section>
+  <section class="visible">
     <div class="glass">
-      <div style="padding:24px 32px 0;">
-        <div class="sec-header"><span class="sec-icon">🛰️</span> <code style="color:var(--cyan);">whoami</code></div>
+      <div style="padding:22px 30px 14px;">
+        <div class="sec-header" style="margin-bottom:0;"><span class="sec-icon">🛰️</span> <code style="color:var(--cyan);">whoami</code></div>
       </div>
-      <div class="yaml-card glass" style="border-radius:0 0 20px 20px; border:none; border-top:1px solid var(--border);">
+      <div class="yaml-card">
         <span class="yk">name</span><span class="yc">:</span> <span class="ys">"Mourya N"</span><br/>
-        <span class="yk">role</span><span class="yc">:</span> <span class="ys">"Aspiring Software Development Engineer"</span><br/>
-        <span class="yk">location</span><span class="yc">:</span> <span class="ys">"Bengaluru, Karnataka, India 🇮🇳"</span><br/>
-        <span class="yk">focus</span><span class="yc">:</span> <span class="ya">["Full-Stack Development", "Backend Systems", "Distributed Architecture"]</span><br/>
-        <span class="yk">currently_building</span><span class="yc">:</span> <span class="ys">"Autonomous AI Software Engineer"</span><br/>
-        <span class="yk">programming_languages</span><span class="yc">:</span> <span class="ya">["Java", "Python", "JavaScript", "C"]</span><br/>
+        <span class="yk">role</span><span class="yc">:</span> <span class="ys">"Software Development Engineer — Full Stack &amp; AI Systems"</span><br/>
+        <span class="yk">location</span><span class="yc">:</span> <span class="ys">"Bengaluru, Karnataka, India"</span><br/>
+        <span class="yk">currently_building</span><span class="yc">:</span> <span class="ys">"LAVRAY (AI-Native Browser) &amp; OmniRAG (Multimodal Hybrid RAG)"</span><br/>
+        <span class="yk">focus</span><span class="yc">:</span> <span class="ya">["Agentic AI Systems", "Distributed Backends", "Full-Stack Engineering"]</span><br/>
+        <span class="yk">languages</span><span class="yc">:</span> <span class="ya">["Java", "TypeScript", "Python", "JavaScript", "C"]</span><br/>
         <span class="yk">philosophy</span><span class="yc">:</span> <span class="yp">"Clean code. Scalable systems. Ship with intent."</span>
       </div>
     </div>
@@ -948,47 +980,328 @@ section.visible {
 
   <div class="neon-divider"></div>
 
+  <!-- ═══════════════ FEATURED BUILDS & REPOS ═══════════════ -->
+  <section>
+    <div class="sec-header-row">
+      <h2 class="sec-header" style="margin-bottom:0;"><span class="sec-icon">🚀</span> Featured Builds &amp; GitHub Projects</h2>
+    </div>
+
+    <!-- Flagship Spotlight -->
+    <a href="https://github.com/Mourya-N/LAVRAY" target="_blank" rel="noopener noreferrer" class="glass flagship-card">
+      <img src="./assets/lavray-banner.svg" alt="LAVRAY — AI-Native Desktop Web Browser & Autonomous Agent Architecture"/>
+      <div class="flagship-meta">
+        <p class="flagship-copy">
+          <strong>LAVRAY Browser</strong> — AI-native desktop browser built with Electron (<code>WebContentsView</code>), strict TypeScript, React, Zustand, SQLite, and CDP. Includes a <strong>Planner → Executor → Verifier</strong> browser agent, multi-agent parallel research, record/replay Skills, and a localhost MCP server.
+        </p>
+        <span class="proj-meta-pill">TypeScript · ★ 1 · Updated 2026-12-07</span>
+      </div>
+    </a>
+
+    <!-- Filter + Live Sync Controls -->
+    <div class="filter-bar">
+      <div class="filter-pills" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (7)</button>
+        <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; Agents (3)</button>
+        <button type="button" class="filter-btn" data-filter="backend" aria-pressed="false">FinTech &amp; Backend (3)</button>
+        <button type="button" class="filter-btn" data-filter="fullstack" aria-pressed="false">Full Stack (6)</button>
+      </div>
+      <button type="button" class="sync-btn" id="syncGithubBtn">↻ Sync Live GitHub Repos</button>
+    </div>
+
+    <div class="project-grid" id="projectGrid">
+      <!-- 1. LAVRAY -->
+      <article class="glass project-card" data-cats="ai fullstack">
+        <div>
+          <div class="proj-top">
+            <div class="proj-title-wrap">
+              <img class="proj-svg-icon" src="./assets/icons/lavray.svg" alt=""/>
+              <h3>LAVRAY Browser</h3>
+            </div>
+            <span class="proj-meta-pill" data-repo-meta="LAVRAY">TypeScript · ★ 1</span>
+          </div>
+          <div class="tags" style="margin-top:12px;">
+            <span class="tag">Electron</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">React</span>
+            <span class="tag">CDP</span>
+            <span class="tag">SQLite</span>
+            <span class="tag">MCP</span>
+          </div>
+          <p>AI-native desktop browser featuring Ask/Assist/Agent/Takeover modes, multi-agent parallel research, deterministic Skill replay, prompt-injection defense, and safeStorage key encryption.</p>
+        </div>
+        <div class="proj-footer">
+          <span data-repo-date="LAVRAY">Pushed 2026-12-07</span>
+          <div class="proj-links">
+            <a class="proj-link" href="https://github.com/Mourya-N/LAVRAY" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. OmniRAG -->
+      <article class="glass project-card" data-cats="ai backend">
+        <div>
+          <div class="proj-top">
+            <div class="proj-title-wrap">
+              <img class="proj-svg-icon" src="./assets/icons/omnirag.svg" alt=""/>
+              <h3>OmniRAG</h3>
+            </div>
+            <span class="proj-meta-pill" data-repo-meta="OmniRAG">Python / TS · ★ 1</span>
+          </div>
+          <div class="tags" style="margin-top:12px;">
+            <span class="tag">FastAPI</span>
+            <span class="tag">React 19</span>
+            <span class="tag">Qdrant</span>
+            <span class="tag">PostgreSQL 16</span>
+            <span class="tag">Celery</span>
+            <span class="tag">Redis</span>
+          </div>
+          <p>Enterprise Multimodal Knowledge Intelligence platform with Hybrid Dense + BM25 + RRF retrieval, bounded agentic search, ABAC/SOC 2 audit logs, 97% Faithfulness, and 218ms P95 latency.</p>
+        </div>
+        <div class="proj-footer">
+          <span data-repo-date="OmniRAG">Pushed 2026-11-06</span>
+          <div class="proj-links">
+            <a class="proj-link" href="https://github.com/Mourya-N/OmniRAG" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. NOVAPAY -->
+      <article class="glass project-card" data-cats="backend fullstack">
+        <div>
+          <div class="proj-top">
+            <div class="proj-title-wrap">
+              <img class="proj-svg-icon" src="./assets/icons/novapay.svg" alt=""/>
+              <h3>NOVAPAY — Multi-Currency Wallet</h3>
+            </div>
+            <span class="proj-meta-pill" data-repo-meta="Mobile-Wallet-with-Multiple-Currency-Support">Java 21</span>
+          </div>
+          <div class="tags" style="margin-top:12px;">
+            <span class="tag">Spring Boot 3.2</span>
+            <span class="tag">PostgreSQL</span>
+            <span class="tag">Flyway</span>
+            <span class="tag">Kafka</span>
+            <span class="tag">Redis</span>
+            <span class="tag">React 18</span>
+          </div>
+          <p>FinTech multi-currency payment wallet backed by an immutable double-entry accounting ledger, RFC 6238 TOTP MFA, AES-256-GCM encryption, Razorpay webhooks, and idempotent P2P transfers.</p>
+        </div>
+        <div class="proj-footer">
+          <span data-repo-date="Mobile-Wallet-with-Multiple-Currency-Support">Pushed 2026-12-03</span>
+          <div class="proj-links">
+            <a class="proj-link" href="https://github.com/Mourya-N/Mobile-Wallet-with-Multiple-Currency-Support" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. MouCodeBrain -->
+      <article class="glass project-card" data-cats="ai fullstack">
+        <div>
+          <div class="proj-top">
+            <div class="proj-title-wrap">
+              <img class="proj-svg-icon" src="./assets/icons/moucodebrain.svg" alt=""/>
+              <h3>MouCodeBrain</h3>
+            </div>
+            <span class="proj-meta-pill" data-repo-meta="MouDevBrain">JavaScript · ★ 1</span>
+          </div>
+          <div class="tags" style="margin-top:12px;">
+            <span class="tag">Spring Boot 3</span>
+            <span class="tag">FastAPI</span>
+            <span class="tag">LangChain</span>
+            <span class="tag">FAISS</span>
+            <span class="tag">React Flow</span>
+            <span class="tag">Docker</span>
+          </div>
+          <p>AI-powered codebase intelligence platform for natural-language repository Q&amp;A, interactive architecture dependency graphs, AI Guard vulnerability analysis, and codebase health metrics.</p>
+        </div>
+        <div class="proj-footer">
+          <span data-repo-date="MouDevBrain">Pushed 2026-11-29</span>
+          <div class="proj-links">
+            <a class="proj-link" href="https://github.com/Mourya-N/MouDevBrain" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. dev.LMS -->
+      <article class="glass project-card" data-cats="backend fullstack">
+        <div>
+          <div class="proj-top">
+            <div class="proj-title-wrap">
+              <img class="proj-svg-icon" src="./assets/icons/haya.svg" alt=""/>
+              <h3>dev.LMS — Rainbow ERP &amp; LMS</h3>
+            </div>
+            <span class="proj-meta-pill" data-repo-meta="dev.LMS">JavaScript / Java</span>
+          </div>
+          <div class="tags" style="margin-top:12px;">
+            <span class="tag">Spring Boot</span>
+            <span class="tag">React</span>
+            <span class="tag">Next.js</span>
+            <span class="tag">Flyway</span>
+            <span class="tag">Docker</span>
+            <span class="tag">Kubernetes</span>
+          </div>
+          <p>End-to-end architecture deep-dive into the Rainbow ERP &amp; LMS microservices ecosystem — covering Certificate Service design, Feign fault tolerance, schema migrations, and CI/CD.</p>
+        </div>
+        <div class="proj-footer">
+          <span data-repo-date="dev.LMS">Pushed 2026-11-29</span>
+          <div class="proj-links">
+            <a class="proj-link" href="https://github.com/Mourya-N/dev.LMS" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. TTM -->
+      <article class="glass project-card" data-cats="fullstack">
+        <div>
+          <div class="proj-top">
+            <div class="proj-title-wrap">
+              <img class="proj-svg-icon" src="./assets/icons/wallet.svg" alt=""/>
+              <h3>Team Task Manager (TTM)</h3>
+            </div>
+            <span class="proj-meta-pill" data-repo-meta="ttm">JavaScript / Java</span>
+          </div>
+          <div class="tags" style="margin-top:12px;">
+            <span class="tag">React</span>
+            <span class="tag">Vite</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">MongoDB Atlas</span>
+            <span class="tag">JWT RBAC</span>
+          </div>
+          <p>Full-stack team collaboration &amp; Kanban workspace featuring role-based access control, JWT authentication interceptors, multi-stage Dockerfiles, and Railway deployment blueprints.</p>
+        </div>
+        <div class="proj-footer">
+          <span data-repo-date="ttm">Pushed 2026-05-02</span>
+          <div class="proj-links">
+            <a class="proj-link" href="https://github.com/Mourya-N/ttm" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. My-Portfolio -->
+      <article class="glass project-card" data-cats="fullstack" style="grid-column: 1 / -1;">
+        <div>
+          <div class="proj-top">
+            <div class="proj-title-wrap">
+              <img class="proj-svg-icon" src="./assets/icons/lavray.svg" alt=""/>
+              <h3>Interactive SDE Portfolio</h3>
+            </div>
+            <span class="proj-meta-pill" data-repo-meta="My-Portfolio">JavaScript · ★ 1</span>
+          </div>
+          <div class="tags" style="margin-top:12px;">
+            <span class="tag">React</span>
+            <span class="tag">Spring Boot</span>
+            <span class="tag">MongoDB</span>
+            <span class="tag">Vercel</span>
+          </div>
+          <p>Production portfolio web application backed by a typed Spring Boot API for contact persistence and inline PDF resume delivery, paired with an interactive React frontend.</p>
+        </div>
+        <div class="proj-footer">
+          <span data-repo-date="My-Portfolio">Pushed 2026-07-14</span>
+          <div class="proj-links">
+            <a class="proj-link" href="https://my-portfolio-mourya23.vercel.app" target="_blank" rel="noopener noreferrer">Live Demo ↗</a>
+            <a class="proj-link" href="https://github.com/Mourya-N/My-Portfolio" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Recently Active GitHub Table -->
+    <div class="glass recent-wrap">
+      <table class="recent-table">
+        <thead>
+          <tr>
+            <th>Repository</th>
+            <th>Overview</th>
+            <th>Stack</th>
+            <th>Last Push</th>
+          </tr>
+        </thead>
+        <tbody id="recentReposBody">
+          <tr>
+            <td><a href="https://github.com/Mourya-N/LAVRAY" target="_blank" rel="noopener noreferrer">LAVRAY</a></td>
+            <td>AI-native desktop web browser with Electron, strict TypeScript, CDP agent loop, and local MCP server.</td>
+            <td><span class="lang-chip">TypeScript</span></td>
+            <td><code>2026-12-07</code> · ★ 1</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/Mourya-N/Mobile-Wallet-with-Multiple-Currency-Support" target="_blank" rel="noopener noreferrer">Mobile-Wallet-with-Multiple-Currency-Support</a></td>
+            <td>NOVAPAY — Multi-currency FinTech payment wallet (Java 21, Spring Boot, PostgreSQL, Kafka, Redis, React).</td>
+            <td><span class="lang-chip">Java</span></td>
+            <td><code>2026-12-03</code></td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/Mourya-N/dev.LMS" target="_blank" rel="noopener noreferrer">dev.LMS</a></td>
+            <td>Rainbow ERP &amp; LMS microservices ecosystem architecture and full-stack deep-dive.</td>
+            <td><span class="lang-chip">JavaScript</span></td>
+            <td><code>2026-11-29</code></td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/Mourya-N/MouDevBrain" target="_blank" rel="noopener noreferrer">MouDevBrain</a></td>
+            <td>MouCodeBrain AI codebase intelligence platform with Spring Boot, FastAPI, LangChain, and FAISS.</td>
+            <td><span class="lang-chip">JavaScript</span></td>
+            <td><code>2026-11-29</code> · ★ 1</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/Mourya-N/OmniRAG" target="_blank" rel="noopener noreferrer">OmniRAG</a></td>
+            <td>Enterprise multimodal knowledge intelligence platform with Hybrid RAG, Qdrant, FastAPI, and React 19.</td>
+            <td><span class="lang-chip">TypeScript</span></td>
+            <td><code>2026-11-06</code> · ★ 1</td>
+          </tr>
+          <tr>
+            <td><a href="https://github.com/Mourya-N/My-Portfolio" target="_blank" rel="noopener noreferrer">My-Portfolio</a></td>
+            <td>Interactive SDE portfolio powered by React and a Spring Boot + MongoDB backend.</td>
+            <td><span class="lang-chip">JavaScript</span></td>
+            <td><code>2026-07-14</code> · ★ 1</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sync-status" id="syncStatus">Showing snapshot synced from api.github.com/users/Mourya-N/repos</p>
+  </section>
+
+  <div class="neon-divider"></div>
+
   <!-- ═══════════════ TECH STACK ═══════════════ -->
   <section>
-    <div class="sec-header"><span class="sec-icon">⚡</span> System Architecture — Tech Stack</div>
-    <div class="stack-grid" style="grid-template-columns: 1fr 1fr;">
+    <h2 class="sec-header"><span class="sec-icon">⚡</span> System Architecture — Tech Stack</h2>
+    <div class="stack-grid">
       <div class="glass stack-group">
         <div class="stack-label">Languages</div>
-        <img src="https://skillicons.dev/icons?i=java,python,js,c&theme=dark" alt="Languages"/>
+        <img src="https://skillicons.dev/icons?i=java,ts,python,js,c&theme=dark" alt="Java, TypeScript, Python, JavaScript, C"/>
       </div>
       <div class="glass stack-group">
-        <div class="stack-label">Backend &amp; Infra</div>
-        <img src="https://skillicons.dev/icons?i=spring,flask,firebase,gcp,docker,kubernetes,linux,postman,git,github&theme=dark" alt="Backend" style="height:40px;"/>
+        <div class="stack-label">AI, RAG &amp; Agentic Systems</div>
+        <img src="./assets/ai-icons.svg" alt="LLMs, RAG, LangChain, FAISS, Agentic Systems, Ollama"/>
+        <div class="stack-sub">LLMs · Hybrid RAG · LangChain · Qdrant · FAISS · CDP Agents</div>
       </div>
       <div class="glass stack-group">
-        <div class="stack-label">Frontend</div>
-        <img src="https://skillicons.dev/icons?i=react,nextjs,html,css&theme=dark" alt="Frontend"/>
+        <div class="stack-label">Backend &amp; Cloud Infra</div>
+        <img src="https://skillicons.dev/icons?i=spring,fastapi,flask,docker,kubernetes,gcp,firebase,linux&theme=dark" alt="Spring Boot, FastAPI, Flask, Docker, Kubernetes, GCP, Firebase, Linux"/>
       </div>
       <div class="glass stack-group">
-        <div class="stack-label">Databases</div>
-        <img src="https://skillicons.dev/icons?i=mysql,mongodb&theme=dark" alt="Databases"/>
+        <div class="stack-label">Frontend, Desktop &amp; Data</div>
+        <img src="https://skillicons.dev/icons?i=react,nextjs,tailwind,electron,vite,postgres,mysql,mongodb,redis,kafka&theme=dark" alt="React, Next.js, Tailwind, Electron, Vite, PostgreSQL, MySQL, MongoDB, Redis, Kafka"/>
       </div>
     </div>
 
-    <div class="two-col" style="margin-top:16px;">
+    <div class="two-col">
       <div class="glass col-card">
         <h3>🧠 Core CS Foundations</h3>
         <ul>
           <li>Data Structures &amp; Algorithms</li>
-          <li>Operating Systems</li>
-          <li>Object Oriented Programming</li>
+          <li>Operating Systems &amp; Concurrency</li>
+          <li>Object-Oriented Architecture</li>
           <li>Database Management Systems</li>
           <li>Computer Networks</li>
         </ul>
       </div>
       <div class="glass col-card">
-        <h3>🔐 Engineering Concepts</h3>
+        <h3>🔐 Engineering Principles</h3>
         <ul>
-          <li>Authentication &amp; Security (JWT)</li>
-          <li>RESTful API Design</li>
-          <li>Microservices Architecture</li>
-          <li>System Reliability</li>
-          <li>Schema Versioning (Flyway)</li>
+          <li>Double-Entry Ledgers &amp; Idempotency</li>
+          <li>JWT, TOTP MFA &amp; RBAC / ABAC Security</li>
+          <li>Microservices &amp; Event-Driven Systems</li>
+          <li>Schema Versioning (Flyway) &amp; CI/CD</li>
+          <li>Hybrid Retrieval &amp; Bounded Agent Loops</li>
         </ul>
       </div>
     </div>
@@ -998,141 +1311,99 @@ section.visible {
 
   <!-- ═══════════════ EXPERIENCE ═══════════════ -->
   <section>
-    <div class="sec-header"><span class="sec-icon">🧩</span> Currently Deployed — Experience</div>
+    <h2 class="sec-header"><span class="sec-icon">🧩</span> Currently Deployed — Experience</h2>
 
-    <!-- Company header card -->
-    <div class="glass exp-card" id="expCard" style="margin-bottom:16px;">
+    <div class="glass exp-card">
       <div class="exp-title">Software Engineer Intern — Full Stack (Java, Spring Boot)</div>
       <div class="exp-company">Skyllx Technologies Pvt. Ltd. · Onsite, Bengaluru</div>
       <div class="exp-date">Jan 2026 – Jul 2026</div>
     </div>
 
-    <!-- Two project sub-cards stacked -->
-    <div style="display:flex; flex-direction:column; gap:16px;">
-
-      <!-- Rainbow ERP -->
-      <div class="glass project-card" id="proj-rainbow">
-        <span class="proj-icon">🌈</span>
-        <h3>Rainbow ERP</h3>
-        <div class="tags">
-          <span class="tag">Spring Boot</span>
-          <span class="tag">Feign Client</span>
-          <span class="tag">MySQL</span>
-          <span class="tag">Flyway</span>
-          <span class="tag">Microservices</span>
-        </div>
-        <div class="diff-block" style="margin-top:12px;">
-          <div class="diff-add">Contributed to Rainbow ERP (School/College Management System) by developing the Certificate Service module end-to-end using Java, Spring Boot, and Microservices architecture, covering both frontend and backend implementation.</div>
-          <div class="diff-add">Built and consumed RESTful APIs using Feign Client for inter-service communication, and managed schema versioning with Flyway migrations on MySQL for safe, incremental deployments.</div>
+    <div class="two-col">
+      <div class="glass project-card">
+        <div>
+          <h3>🌈 Rainbow ERP</h3>
+          <div class="tags" style="margin-top:10px;">
+            <span class="tag">Spring Boot</span>
+            <span class="tag">Feign Client</span>
+            <span class="tag">MySQL</span>
+            <span class="tag">Flyway</span>
+            <span class="tag">Microservices</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Built the Certificate Service module end-to-end across Java/Spring Boot microservices and frontend workflows.</li>
+            <li>Implemented Feign Client inter-service REST APIs and Flyway schema migrations on MySQL.</li>
+          </ul>
         </div>
       </div>
 
-      <!-- Skyllx LMS -->
-      <div class="glass project-card" id="proj-lms">
-        <span class="proj-icon">🎓</span>
-        <h3>Skyllx LMS</h3>
-        <div class="tags">
-          <span class="tag">Spring Boot</span>
-          <span class="tag">React.js</span>
-          <span class="tag">Next.js</span>
-          <span class="tag">REST API</span>
-          <span class="tag">Firebase</span>
+      <div class="glass project-card">
+        <div>
+          <h3>🎓 Skyllx LMS</h3>
+          <div class="tags" style="margin-top:10px;">
+            <span class="tag">Spring Boot</span>
+            <span class="tag">React.js</span>
+            <span class="tag">Next.js</span>
+            <span class="tag">REST API</span>
+            <span class="tag">Firebase</span>
+          </div>
+          <ul class="exp-bullets">
+            <li>Engineered scalable backend services and core learning-management REST workflows.</li>
+            <li>Delivered student-facing and admin-facing features in React.js and Next.js for a live production codebase.</li>
+          </ul>
         </div>
-        <div class="diff-block" style="margin-top:12px;">
-          <div class="diff-add">Contributed to Skyllx's Learning Management System (LMS), developing scalable backend services, REST APIs, and core learning-management workflows for a production-grade platform.</div>
-          <div class="diff-add">Built and integrated frontend features using ReactJS and NextJS for both student-facing and admin-facing modules of the LMS, collaborating cross-functionally on real-time development tasks within a live, production codebase.</div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <div class="neon-divider"></div>
-
-  <!-- ═══════════════ PROJECTS ═══════════════ -->
-  <section>
-    <div class="sec-header"><span class="sec-icon">🚀</span> Featured Builds</div>
-    <div class="project-grid">
-      <div class="glass project-card" id="project-wallet">
-        <span class="proj-icon">💱</span>
-        <h3>Mobile Wallet — Multi-Currency</h3>
-        <div class="tags">
-          <span class="tag">React.js</span>
-          <span class="tag">Node.js</span>
-          <span class="tag">Express</span>
-          <span class="tag">MongoDB</span>
-          <span class="tag">JWT</span>
-        </div>
-        <p>Real-time currency conversion engine with secure JWT + bcrypt auth, safe transaction state handling, and live exchange-rate API integration.</p>
-      </div>
-      <div class="glass project-card" id="project-brain">
-        <span class="proj-icon">🧬</span>
-        <h3>MouCodeBrain — AI Codebase Intelligence</h3>
-        <div class="tags">
-          <span class="tag">Spring Boot</span>
-          <span class="tag">FastAPI</span>
-          <span class="tag">LangChain</span>
-          <span class="tag">FAISS</span>
-          <span class="tag">Docker</span>
-        </div>
-        <p>Natural-language codebase querying powered by an LLM + vector-search RAG engine, with a live architecture-visualization dashboard (React Flow) and Dockerized microservices.</p>
       </div>
     </div>
   </section>
 
   <div class="neon-divider"></div>
 
-  <!-- ═══════════════ STATS ═══════════════ -->
+  <!-- ═══════════════ LIVE METRICS ═══════════════ -->
   <section>
-    <div class="sec-header"><span class="sec-icon">📡</span> Live Metrics</div>
+    <h2 class="sec-header"><span class="sec-icon">📡</span> Live Telemetry</h2>
     <div class="stats-wrap">
-      <img src="https://github-readme-stats-fast.vercel.app/api?username=Mourya-N&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00F5FF&icon_color=00F5FF&text_color=c9d1d9" height="160" alt="GitHub Stats"/>
-      <img src="https://github-readme-streak-stats.herokuapp.com/?user=Mourya-N&theme=tokyonight&hide_border=true&background=0D1117&ring=00F5FF&fire=00F5FF&currStreakLabel=00F5FF" height="160" alt="Streak Stats"/>
+      <img src="https://github-readme-stats-fast.vercel.app/api?username=Mourya-N&show_icons=true&hide_border=true&bg_color=0B111D&title_color=22D3EE&icon_color=38BDF8&text_color=E2E8F0" height="165" alt="GitHub Stats"/>
+      <img src="https://github-readme-streak-stats.herokuapp.com/?user=Mourya-N&hide_border=true&background=0B111D&ring=22D3EE&fire=38BDF8&currStreakLabel=22D3EE&sideLabels=E2E8F0&currStreakNum=F8FAFC&sideNums=F8FAFC&dates=94A3B8" height="165" alt="Streak Stats"/>
     </div>
-    <div class="stats-wrap" style="margin-bottom:16px;">
-      <img src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=Mourya-N&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=00F5FF&text_color=c9d1d9" height="150" alt="Top Languages"/>
+    <div class="stats-wrap">
+      <img src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=Mourya-N&layout=compact&hide_border=true&bg_color=0B111D&title_color=22D3EE&text_color=E2E8F0" height="150" alt="Top Languages"/>
     </div>
     <div class="stats-full">
-      <img src="https://github-readme-activity-graph.vercel.app/graph?username=Mourya-N&theme=react-dark&hide_border=true&bg_color=0D1117&color=00F5FF&line=00F5FF&point=ffffff" alt="Activity Graph"/>
+      <img src="https://github-readme-activity-graph.vercel.app/graph?username=Mourya-N&hide_border=true&bg_color=0B111D&color=22D3EE&line=38BDF8&point=F8FAFC&area=true&area_color=22D3EE" alt="Activity Graph"/>
     </div>
   </section>
 
   <div class="neon-divider"></div>
 
-  <!-- ═══════════════ CERTS ═══════════════ -->
+  <!-- ═══════════════ CERTS, SIGNALS & EDUCATION ═══════════════ -->
   <section>
-    <div class="sec-header"><span class="sec-icon">🏆</span> Certifications &amp; Signals</div>
+    <h2 class="sec-header"><span class="sec-icon">🏆</span> Certifications, Signals &amp; Education</h2>
     <div class="certs-row">
-      <div class="cert-pill"><span class="cert-dot" style="background:#00C9FF;box-shadow:0 0 8px #00C9FF;"></span>NPTEL — Big Data Analytics '25</div>
-      <div class="cert-pill"><span class="cert-dot" style="background:#7B2FFF;box-shadow:0 0 8px #7B2FFF;"></span>Infosys Springboard — Cryptography '25</div>
-      <div class="cert-pill"><span class="cert-dot" style="background:#ff2d78;box-shadow:0 0 8px #ff2d78;"></span>GreatLearning — DSA in Java '24</div>
-      <div class="cert-pill"><span class="cert-dot" style="background:#00FF87;box-shadow:0 0 8px #00FF87;"></span>Ethicalbyte — Cyber Security '24</div>
+      <div class="cert-pill"><span class="cert-dot" style="background:#22d3ee;"></span>NPTEL — Big Data Analytics '25</div>
+      <div class="cert-pill"><span class="cert-dot" style="background:#8b5cf6;"></span>Infosys Springboard — Cryptography '25</div>
+      <div class="cert-pill"><span class="cert-dot" style="background:#38bdf8;"></span>GreatLearning — DSA in Java '24</div>
+      <div class="cert-pill"><span class="cert-dot" style="background:#34d399;"></span>Ethicalbyte — Cyber Security '24</div>
     </div>
-    <div class="signal-grid">
+
+    <div class="signal-grid" style="margin-bottom:24px;">
       <div class="signal-item">
-        <div class="s-label">🧩 DSA</div>
-        <div class="s-val"><strong style="color:var(--cyan);font-size:1.3rem;">80+</strong> problems solved · LeetCode &amp; HackerRank</div>
+        <div class="s-label">DSA</div>
+        <div class="s-val"><strong style="color:var(--cyan);">80+</strong> problems solved across LeetCode &amp; HackerRank</div>
       </div>
       <div class="signal-item">
-        <div class="s-label">🔥 Hackathons</div>
+        <div class="s-label">Hackathons</div>
         <div class="s-val">CTRL+Move 2025 · Solana Hacker House 2024</div>
       </div>
       <div class="signal-item">
-        <div class="s-label">🤝 Volunteer</div>
+        <div class="s-label">Volunteer</div>
         <div class="s-val">India Blockchain Week (IBW) 2025</div>
       </div>
       <div class="signal-item">
-        <div class="s-label">🌐 Exposure</div>
+        <div class="s-label">Tech Summits</div>
         <div class="s-val">Microsoft AI Tour · Google I/O Connect · AWS Summit</div>
       </div>
     </div>
-  </section>
 
-  <div class="neon-divider"></div>
-
-  <!-- ═══════════════ EDUCATION ═══════════════ -->
-  <section>
-    <div class="sec-header" style="justify-content:center;"><span class="sec-icon">🎓</span> Education</div>
     <div class="glass edu-card">
       <h3>Bachelor of Engineering, Computer Science</h3>
       <div class="edu-inst">Sri Krishna Institute of Technology, Bengaluru</div>
@@ -1143,26 +1414,23 @@ section.visible {
       </div>
     </div>
 
-    <div class="quote-block">
-      <p>"Clean code isn't <span>written</span> — it's <span>engineered.</span>"</p>
-    </div>
-
     <div class="footer-banner">
-      <img src="https://capsule-render.vercel.app/api?type=waving&color=0:00C9FF,50:2C5364,100:0F2027&height=120&section=footer" alt="Footer"/>
+      <img src="./assets/footer-banner.svg" alt="Clean code isn't written — it's engineered."/>
     </div>
   </section>
 
-</div><!-- /wrapper -->
+</main>
 
 <script>
-/* ════════════════════════════════════════════
-   STARFIELD CANVAS
-════════════════════════════════════════════ */
-(function() {
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Starfield */
+(function initStarfield() {
+  if (prefersReducedMotion) return;
   const canvas = document.getElementById('starfield');
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  let stars = [];
-  const STAR_COUNT = 180;
+  const stars = [];
 
   function resize() {
     canvas.width = window.innerWidth;
@@ -1171,176 +1439,153 @@ section.visible {
   resize();
   window.addEventListener('resize', resize);
 
-  for (let i = 0; i < STAR_COUNT; i++) {
+  for (let i = 0; i < 140; i++) {
     stars.push({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
-      r: Math.random() * 1.4 + 0.3,
-      vx: (Math.random() - 0.5) * 0.12,
-      vy: (Math.random() - 0.5) * 0.12,
-      alpha: Math.random(),
-      flicker: Math.random() * 0.02 + 0.003,
-      flickerDir: 1,
+      r: Math.random() * 1.3 + 0.3,
+      vx: (Math.random() - 0.5) * 0.1,
+      vy: (Math.random() - 0.5) * 0.1,
+      alpha: Math.random() * 0.7 + 0.2,
+      flicker: Math.random() * 0.015 + 0.003,
+      dir: 1
     });
   }
 
   function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    stars.forEach(s => {
-      s.x += s.vx;
-      s.y += s.vy;
-      if (s.x < 0) s.x = canvas.width;
-      if (s.x > canvas.width) s.x = 0;
-      if (s.y < 0) s.y = canvas.height;
-      if (s.y > canvas.height) s.y = 0;
-      s.alpha += s.flicker * s.flickerDir;
-      if (s.alpha >= 1 || s.alpha <= 0.1) s.flickerDir *= -1;
-
-      ctx.save();
+    for (const s of stars) {
+      s.x = (s.x + s.vx + canvas.width) % canvas.width;
+      s.y = (s.y + s.vy + canvas.height) % canvas.height;
+      s.alpha += s.flicker * s.dir;
+      if (s.alpha >= 0.9 || s.alpha <= 0.15) s.dir *= -1;
       ctx.globalAlpha = s.alpha;
       ctx.beginPath();
       ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-      // alternate cyan and white
-      const isCyan = s.r > 1.2;
-      ctx.fillStyle = isCyan ? '#00F5FF' : '#ffffff';
-      if (isCyan) {
-        ctx.shadowBlur = 8;
-        ctx.shadowColor = '#00F5FF';
-      }
+      ctx.fillStyle = s.r > 1.25 ? '#22d3ee' : '#e2e8f0';
       ctx.fill();
-      ctx.restore();
-    });
+    }
     requestAnimationFrame(draw);
   }
   draw();
 })();
 
-/* ════════════════════════════════════════════
-   CURSOR GLOW
-════════════════════════════════════════════ */
-const glow = document.getElementById('cursorGlow');
-document.addEventListener('mousemove', e => {
-  glow.style.left = e.clientX + 'px';
-  glow.style.top  = e.clientY + 'px';
-});
+/* Subtle cursor glow */
+if (!prefersReducedMotion) {
+  const glow = document.getElementById('cursorGlow');
+  document.addEventListener('mousemove', e => {
+    if (!glow) return;
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+  });
+}
 
-/* ════════════════════════════════════════════
-   SCROLL REVEAL
-════════════════════════════════════════════ */
+/* Scroll reveal */
 const sections = document.querySelectorAll('section');
-const observer = new IntersectionObserver(entries => {
-  entries.forEach((entry, i) => {
-    if (entry.isIntersecting) {
-      setTimeout(() => entry.target.classList.add('visible'), i * 80);
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.08 });
-sections.forEach(s => observer.observe(s));
-
-/* ════════════════════════════════════════════
-   3D CARD TILT — mouse tracking
-════════════════════════════════════════════ */
-function initTilt(selector, intensity = 12) {
-  document.querySelectorAll(selector).forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const rect = card.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      const dx = (e.clientX - cx) / (rect.width / 2);
-      const dy = (e.clientY - cy) / (rect.height / 2);
-      card.style.transform = `perspective(800px) rotateY(${dx * intensity}deg) rotateX(${-dy * intensity}deg) translateZ(10px)`;
+if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+  sections.forEach(s => s.classList.add('visible'));
+} else {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
     });
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = '';
-      card.style.transition = 'transform 0.6s cubic-bezier(.23,1,.32,1)';
-    });
-    card.addEventListener('mouseenter', () => {
-      card.style.transition = 'transform 0.1s ease';
-    });
-  });
+  }, { threshold: 0.08 });
+  sections.forEach(s => observer.observe(s));
 }
-initTilt('.project-card', 10);
-initTilt('.col-card', 7);
-initTilt('.glass.exp-card', 5);
-initTilt('.glass.stack-group', 8);
-initTilt('.glass.edu-card', 6);
 
-/* ════════════════════════════════════════════
-   AVATAR 3D TILT
-════════════════════════════════════════════ */
-const avatarEl = document.getElementById('avatarRing');
-document.addEventListener('mousemove', e => {
-  if (!avatarEl) return;
-  const rect = avatarEl.getBoundingClientRect();
-  const cx = rect.left + rect.width / 2;
-  const cy = rect.top + rect.height / 2;
-  const dx = (e.clientX - cx) / window.innerWidth;
-  const dy = (e.clientY - cy) / window.innerHeight;
-  // gentle parallax float — looks natural for a person cutout
-  avatarEl.style.transform = `translate(${dx * 14}px, ${dy * 10}px) scale(1.01)`;
+/* Project category filter */
+const filterBtns = document.querySelectorAll('.filter-btn');
+const projectCards = document.querySelectorAll('#projectGrid .project-card');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const filter = btn.dataset.filter;
+    filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    projectCards.forEach(card => {
+      const cats = (card.dataset.cats || '').split(' ');
+      card.hidden = filter !== 'all' && !cats.includes(filter);
+    });
+  });
 });
 
-/* ════════════════════════════════════════════
-   NEON SCAN LINE on exp card
-════════════════════════════════════════════ */
-const expCard = document.getElementById('expCard');
-if (expCard) {
-  let scanLine = document.createElement('div');
-  scanLine.style.cssText = `
-    position:absolute; left:0; right:0; height:2px;
-    background: linear-gradient(90deg, transparent, rgba(0,245,255,0.4), transparent);
-    top:0; pointer-events:none; z-index:10;
-    animation: scan 4s linear infinite;
-  `;
-  expCard.style.position = 'relative';
-  expCard.appendChild(scanLine);
-  const style = document.createElement('style');
-  style.textContent = `
-    @keyframes scan {
-      0%   { top: 0%; opacity:0; }
-      5%   { opacity:1; }
-      95%  { opacity:1; }
-      100% { top: 100%; opacity:0; }
-    }
-  `;
-  document.head.appendChild(style);
+/* Live GitHub repo sync */
+const FALLBACK_DESCRIPTIONS = {
+  'Mobile-Wallet-with-Multiple-Currency-Support': 'NOVAPAY — Multi-currency FinTech payment wallet (Java 21, Spring Boot, PostgreSQL, Kafka, Redis, React).',
+  'LAVRAY': 'AI-native desktop web browser with Electron, strict TypeScript, CDP agent loop, and local MCP server.',
+  'OmniRAG': 'Enterprise multimodal knowledge intelligence platform with Hybrid RAG, Qdrant, FastAPI, and React 19.',
+  'MouDevBrain': 'MouCodeBrain AI codebase intelligence platform with Spring Boot, FastAPI, LangChain, and FAISS.',
+  'dev.LMS': 'Rainbow ERP & LMS microservices ecosystem architecture and full-stack deep-dive.',
+  'ttm': 'Team Task Manager — Full-stack Kanban & RBAC collaboration app with Spring Boot, React, and MongoDB.',
+  'My-Portfolio': 'Interactive SDE portfolio powered by React and a Spring Boot + MongoDB backend.'
+};
+const EXCLUDED_REPOS = new Set(['Mourya-N', 'Engagement-TEMP']);
+
+function escapeText(str) {
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
 }
 
-/* ════════════════════════════════════════════
-   GLITCH TEXT on hero name (random)
-════════════════════════════════════════════ */
-const nameEl = document.getElementById('bannerName');
-const glitchChars = '!@#$%^&*<>?|█▓▒░';
-const originalName = nameEl ? nameEl.textContent : '';
-let glitching = false;
+const syncBtn = document.getElementById('syncGithubBtn');
+const syncStatus = document.getElementById('syncStatus');
+const recentBody = document.getElementById('recentReposBody');
 
-function glitchOnce() {
-  if (!nameEl || glitching) return;
-  glitching = true;
-  let iterations = 0;
-  const interval = setInterval(() => {
-    nameEl.textContent = originalName
-      .split('')
-      .map((char, idx) => {
-        if (idx < iterations) return originalName[idx];
-        if (char === ' ') return ' ';
-        return glitchChars[Math.floor(Math.random() * glitchChars.length)];
-      })
-      .join('');
-    if (iterations >= originalName.length) {
-      nameEl.textContent = originalName;
-      clearInterval(interval);
-      glitching = false;
+async function syncFromGithub() {
+  if (!syncBtn || !syncStatus || !recentBody) return;
+  syncBtn.disabled = true;
+  syncStatus.textContent = 'Fetching live repositories from GitHub API...';
+  try {
+    const res = await fetch('https://api.github.com/users/Mourya-N/repos?sort=pushed&per_page=15', {
+      headers: { Accept: 'application/vnd.github+json' }
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const repos = data
+      .filter(r => !r.fork && !r.private && !r.archived && !EXCLUDED_REPOS.has(r.name))
+      .slice(0, 6);
+
+    if (repos.length > 0) {
+      recentBody.innerHTML = repos.map(r => {
+        let desc = (r.description || '').trim();
+        if (!desc || ['ai native', 'full stack application', 'portfolio'].includes(desc.toLowerCase())) {
+          desc = FALLBACK_DESCRIPTIONS[r.name] || desc || 'Open-source software project.';
+        }
+        desc = desc.replace(/\*\*(.*?)\*\*/g, '$1');
+        if (desc.length > 120) desc = desc.slice(0, 117).trimEnd() + '...';
+        const lang = r.language || 'Code';
+        const pushed = (r.pushed_at || '').slice(0, 10);
+        const stars = r.stargazers_count > 0 ? ` · ★ ${r.stargazers_count}` : '';
+        return `<tr>
+          <td><a href="${escapeText(r.html_url)}" target="_blank" rel="noopener noreferrer">${escapeText(r.name)}</a></td>
+          <td>${escapeText(desc)}</td>
+          <td><span class="lang-chip">${escapeText(lang)}</span></td>
+          <td><code>${escapeText(pushed)}</code>${stars}</td>
+        </tr>`;
+      }).join('');
+
+      data.forEach(r => {
+        const dateEl = document.querySelector(`[data-repo-date="${CSS.escape(r.name)}"]`);
+        if (dateEl && r.pushed_at) {
+          dateEl.textContent = 'Pushed ' + r.pushed_at.slice(0, 10);
+        }
+        const metaEl = document.querySelector(`[data-repo-meta="${CSS.escape(r.name)}"]`);
+        if (metaEl && r.language) {
+          const stars = r.stargazers_count > 0 ? ` · ★ ${r.stargazers_count}` : '';
+          metaEl.textContent = `${r.language}${stars}`;
+        }
+      });
     }
-    iterations += 1.5;
-  }, 40);
+    syncStatus.textContent = `Live synced from GitHub API (${new Date().toLocaleTimeString()})`;
+  } catch (err) {
+    syncStatus.textContent = `Live sync unavailable (${err.message}); showing latest cached snapshot.`;
+  } finally {
+    syncBtn.disabled = false;
+  }
 }
 
-if (nameEl) nameEl.addEventListener('mouseenter', glitchOnce);
-// Auto-glitch on load
-setTimeout(glitchOnce, 1000);
-setTimeout(glitchOnce, 4500);
+if (syncBtn) syncBtn.addEventListener('click', syncFromGithub);
 </script>
 </body>
 </html>
