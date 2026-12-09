@@ -180,31 +180,31 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
       <td><a href="https://github.com/Mourya-N/Candidate-Ranking-System"><strong>Candidate-Ranking-System</strong></a></td>
       <td>Full-stack HR applicant scoring, ranking &amp; shortlisting platform (Python, Flask, MySQL/SQLite, pytest).</td>
       <td align="center"><code>Python</code></td>
-      <td align="center"><code>2026-12-09</code></td>
+      <td align="center"><code>2026-12-10</code></td>
     </tr>
     <tr>
       <td><a href="https://github.com/Mourya-N/Smart-Home-Lighting-System-Powered-by-Bluetooth"><strong>Smart-Home-Lighting-System-Powered-by-Bluetooth</strong></a></td>
       <td>IoT smart home lighting &amp; fan automation system using Arduino, C++, HC-05 Bluetooth, and relays.</td>
       <td align="center"><code>C++</code></td>
-      <td align="center"><code>2026-12-09</code></td>
+      <td align="center"><code>2026-12-10</code></td>
     </tr>
     <tr>
       <td><a href="https://github.com/Mourya-N/Event-Registration-Form"><strong>Event-Registration-Form</strong></a></td>
       <td>AI Summit Connect event registration &amp; coordinator portal with HTML/CSS/JS and Firebase Firestore.</td>
       <td align="center"><code>JavaScript</code></td>
-      <td align="center"><code>2026-12-09</code></td>
+      <td align="center"><code>2026-12-10</code></td>
     </tr>
     <tr>
       <td><a href="https://github.com/Mourya-N/TTM-TeamTaskManager"><strong>TTM-TeamTaskManager</strong></a></td>
       <td>Team Task Manager — Full-stack Kanban &amp; RBAC collaboration app with Spring Boot, React, and MongoDB.</td>
       <td align="center"><code>Java</code></td>
-      <td align="center"><code>2026-12-08</code></td>
+      <td align="center"><code>2026-12-09</code></td>
     </tr>
     <tr>
       <td><a href="https://github.com/Mourya-N/LAVRAY"><strong>LAVRAY</strong></a></td>
       <td>AI-native desktop web browser with Electron, strict TypeScript, HAYA AI agent loop, and local MCP server.</td>
       <td align="center"><code>TypeScript</code></td>
-      <td align="center"><code>2026-12-07</code> · ★ 1</td>
+      <td align="center"><code>2026-12-08</code> · ★ 1</td>
     </tr>
     <tr>
       <td><a href="https://github.com/Mourya-N/Mobile-Wallet-with-Multiple-Currency-Support"><strong>Mobile-Wallet-with-Multiple-Currency-Support</strong></a></td>
@@ -268,7 +268,7 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
         <img src="https://github-readme-stats-fast.vercel.app/api?username=Mourya-N&show_icons=true&hide_border=true&bg_color=0B111D&title_color=22D3EE&icon_color=38BDF8&text_color=E2E8F0" height="160" alt="Mourya-N GitHub Stats"/>
       </td>
       <td>
-        <img src="https://github-readme-streak-stats.herokuapp.com/?user=Mourya-N&hide_border=true&background=0B111D&ring=22D3EE&fire=38BDF8&currStreakLabel=22D3EE&sideLabels=E2E8F0&currStreakNum=F8FAFC&sideNums=F8FAFC&dates=94A3B8" height="160" alt="Mourya-N Contribution Streak"/>
+        <img src="https://github-readme-streak-stats.herokuapp.com/?user=Mourya-N&timezone=Asia/Kolkata&hide_border=true&background=0B111D&ring=22D3EE&fire=38BDF8&currStreakLabel=22D3EE&sideLabels=E2E8F0&currStreakNum=F8FAFC&sideNums=F8FAFC&dates=94A3B8" height="160" alt="Mourya-N Contribution Streak"/>
       </td>
     </tr>
   </table>

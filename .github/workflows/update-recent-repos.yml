@@ -24,12 +24,20 @@ jobs:
         run: |
           python3 - <<'EOF'
           from collections import Counter
-          from datetime import datetime, timezone
+          from datetime import datetime, timedelta, timezone
           import html
           import json
           import os
           import re
           import urllib.request
+
+          IST = timezone(timedelta(hours=5, minutes=30))
+
+          def to_ist_date(iso_str):
+              if not iso_str:
+                  return ""
+              dt = datetime.fromisoformat(iso_str.replace("Z", "+00:00"))
+              return dt.astimezone(IST).strftime("%Y-%m-%d")
 
           FALLBACK_DESCRIPTIONS = {
               "Candidate-Ranking-System": "Full-stack HR applicant scoring, ranking & shortlisting platform (Python, Flask, MySQL/SQLite, pytest).",
@@ -66,6 +74,15 @@ jobs:
           ) as resp:
               all_repos = json.loads(resp.read())
 
+          try:
+              with urllib.request.urlopen(
+                  urllib.request.Request("https://api.github.com/users/Mourya-N/events/public?per_page=30", headers=headers),
+                  timeout=15,
+              ) as resp:
+                  events = json.loads(resp.read())
+          except Exception:
+              events = []
+
           repos = [
               r for r in all_repos
               if not r.get("fork")
@@ -91,7 +108,7 @@ jobs:
                   name = html.escape(r["name"])
                   url = html.escape(r["html_url"])
                   lang = html.escape(r.get("language") or "Code")
-                  pushed = html.escape((r.get("pushed_at") or "")[:10])
+                  pushed = html.escape(to_ist_date(r.get("pushed_at") or ""))
                   stars = r.get("stargazers_count") or 0
                   star_str = f" · ★ {stars}" if stars > 0 else ""
                   desc = clean_desc(r)
@@ -135,7 +152,7 @@ jobs:
                   with open("README.md", "w", encoding="utf-8") as f:
                       f.write(updated)
 
-          # Refresh live contribution heatmap SVG
+          # Refresh live contribution heatmap SVG (aligned to IST / UTC+5:30)
           contrib_req = urllib.request.Request(
               "https://github.com/users/Mourya-N/contributions",
               headers={"User-Agent": "Mozilla/5.0"},
@@ -146,6 +163,27 @@ jobs:
           m_total = re.search(r"(\d[\d,]*)\s+contributions?\s+in\s+the\s+last\s+year", contrib_html)
           total_contribs = m_total.group(1) if m_total else "0"
           cells = sorted(re.findall(r'data-date="(\d{4}-\d{2}-\d{2})"[^>]*data-level="(\d)"', contrib_html))
+
+          # Bridge UTC-to-IST rollover: if IST today is ahead of GitHub's UTC calendar end
+          # and pushes/events occurred on IST today, add today's IST cell so the dot & streak match IST.
+          ist_today = datetime.now(IST).strftime("%Y-%m-%d")
+          ist_activity_count = 0
+          for r in all_repos:
+              if not r.get("fork") and not r.get("private") and to_ist_date(r.get("pushed_at") or "") == ist_today:
+                  ist_activity_count += 1
+          for ev in events:
+              if to_ist_date(ev.get("created_at") or "") == ist_today:
+                  ist_activity_count += 1
+
+          if cells:
+              cell_map = dict(cells)
+              if ist_today not in cell_map and ist_today > cells[-1][0]:
+                  lvl = "2" if ist_activity_count >= 2 else ("1" if ist_activity_count == 1 else "0")
+                  cells.append((ist_today, lvl))
+              elif ist_today in cell_map and int(cell_map[ist_today]) == 0 and ist_activity_count > 0:
+                  lvl = "2" if ist_activity_count >= 2 else "1"
+                  cells = [(d, lvl if d == ist_today else l) for d, l in cells]
+
           active_days = sum(1 for _, lvl in cells if int(lvl) > 0)
 
           max_streak = 0
@@ -169,7 +207,7 @@ jobs:
           project_repos = [r for r in non_fork if r.get("name") not in EXCLUDED_REPOS] or non_fork
           total_stars = sum(r.get("stargazers_count", 0) for r in all_repos)
           latest_repo = max(project_repos, key=lambda r: r.get("pushed_at", ""))
-          latest_date = html.escape(latest_repo["pushed_at"][:10])
+          latest_date = html.escape(to_ist_date(latest_repo["pushed_at"]))
           raw_latest_name = latest_repo["name"]
           if len(raw_latest_name) > 14:
               raw_latest_name = raw_latest_name[:12] + ".."
@@ -225,7 +263,7 @@ jobs:
               lx += 146
               bar_x += w
 
-          synced_date = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+          synced_date = datetime.now(IST).strftime("%Y-%m-%d %H:%M IST")
           svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 318" width="1000" height="318" role="img" aria-label="GitHub Live Contributions: {total_contribs} contributions in the last year across {len(non_fork)} original repositories">
             <defs>
               <linearGradient id="metBg" x1="0%" y1="0%" x2="100%" y2="100%">
