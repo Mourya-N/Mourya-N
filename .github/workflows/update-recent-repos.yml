@@ -2,7 +2,10 @@ name: Update Recently Updated Repos & Metrics
 
 on:
   schedule:
-    - cron: "0 6 * * *"
+    - cron: "0 * * * *"
+  push:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
@@ -10,6 +13,7 @@ permissions:
 
 jobs:
   update-readme:
+    if: github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,12 +32,12 @@ jobs:
           import urllib.request
 
           FALLBACK_DESCRIPTIONS = {
+              "TTM-TeamTaskManager": "Team Task Manager — Full-stack Kanban & RBAC collaboration app with Spring Boot, React, and MongoDB.",
               "Mobile-Wallet-with-Multiple-Currency-Support": "NOVAPAY — Multi-currency FinTech payment wallet (Java 21, Spring Boot, PostgreSQL, Kafka, Redis, React).",
               "LAVRAY": "AI-native desktop web browser with Electron, strict TypeScript, HAYA AI agent loop, and local MCP server.",
               "OmniRAG": "Enterprise multimodal knowledge intelligence platform with Hybrid RAG, Qdrant, FastAPI, and React 19.",
               "MouDevBrain": "MouCodeBrain — AI-powered codebase intelligence platform with Spring Boot, FastAPI, LangChain, and FAISS.",
               "dev.LMS": "Rainbow ERP & LMS microservices ecosystem architecture and full-stack deep-dive.",
-              "ttm": "Team Task Manager — Full-stack Kanban & RBAC collaboration app with Spring Boot, React, and MongoDB.",
               "My-Portfolio": "Interactive SDE portfolio powered by React and a Spring Boot + MongoDB backend.",
           }
 
@@ -148,11 +152,23 @@ jobs:
               else:
                   run = 0
 
+          cur_streak = 0
+          idx = len(cells) - 1
+          if idx >= 0 and int(cells[idx][1]) == 0:
+              idx -= 1
+          while idx >= 0 and int(cells[idx][1]) > 0:
+              cur_streak += 1
+              idx -= 1
+
           non_fork = [r for r in all_repos if not r.get("fork") and not r.get("private")]
+          project_repos = [r for r in non_fork if r.get("name") not in EXCLUDED_REPOS] or non_fork
           total_stars = sum(r.get("stargazers_count", 0) for r in all_repos)
-          latest_repo = max(non_fork, key=lambda r: r.get("pushed_at", ""))
+          latest_repo = max(project_repos, key=lambda r: r.get("pushed_at", ""))
           latest_date = html.escape(latest_repo["pushed_at"][:10])
-          latest_name = html.escape(latest_repo["name"])
+          raw_latest_name = latest_repo["name"]
+          if len(raw_latest_name) > 14:
+              raw_latest_name = raw_latest_name[:12] + ".."
+          latest_name = html.escape(raw_latest_name)
           langs = Counter(r.get("language") for r in non_fork if r.get("language"))
           total_lang_repos = sum(langs.values()) or 1
 
@@ -201,7 +217,7 @@ jobs:
               lx += 155
               bar_x += w
 
-          synced_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+          synced_date = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
           svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 318" width="1000" height="318" role="img" aria-label="GitHub Live Contributions: {total_contribs} contributions in the last year across {len(non_fork)} original repositories">
             <defs>
               <linearGradient id="metBg" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -260,21 +276,21 @@ jobs:
               </g>
               <g transform="translate(268, 50)">
                 <rect x="0" y="0" width="222" height="62" rx="10" fill="#0F172A" fill-opacity="0.88" stroke="#1E293B"/>
-                <text x="16" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">STREAK &amp; REPOSITORIES</text>
-                <text x="16" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="20" font-weight="800" fill="#F8FAFC">{max_streak}d best <tspan font-size="12" font-weight="500" fill="#38BDF8">· {len(all_repos)} repos</tspan></text>
+                <text x="16" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">CONTRIBUTION STREAK</text>
+                <text x="16" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="20" font-weight="800" fill="#F8FAFC">{cur_streak}d now <tspan font-size="12" font-weight="500" fill="#38BDF8">· {max_streak}d best</tspan></text>
               </g>
               <g transform="translate(508, 50)">
                 <rect x="0" y="0" width="222" height="62" rx="10" fill="#0F172A" fill-opacity="0.88" stroke="#1E293B"/>
                 <text x="16" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">LATEST ACTIVE PUSH</text>
-                <text x="16" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="18" font-weight="800" fill="#A78BFA">{latest_date} <tspan font-size="11.5" font-weight="500" fill="#CBD5E1">· {latest_name}</tspan></text>
+                <text x="16" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="16" font-weight="800" fill="#A78BFA">{latest_date} <tspan font-size="11" font-weight="500" fill="#CBD5E1">· {latest_name}</tspan></text>
               </g>
               <g transform="translate(748, 50)">
                 <rect x="0" y="0" width="224" height="62" rx="10" fill="#0F172A" fill-opacity="0.88" stroke="#1E293B"/>
-                <text x="16" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">COMMUNITY &amp; STARS</text>
-                <text x="16" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="20" font-weight="800" fill="#F8FAFC">{total_stars} ★ <tspan font-size="12" font-weight="500" fill="#34D399">· {user.get("followers", 10)} followers</tspan></text>
+                <text x="16" y="23" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">REPOS &amp; COMMUNITY</text>
+                <text x="16" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="19" font-weight="800" fill="#F8FAFC">{len(all_repos)} repos <tspan font-size="12" font-weight="500" fill="#34D399">· {total_stars} ★</tspan></text>
               </g>
               <text x="28" y="136" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="600" fill="#94A3B8">53-WEEK CONTRIBUTION HEATMAP</text>
-              <g transform="translate(822, 126)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#64748B">
+              <g transform="translate(808, 126)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" fill="#64748B">
                 <text x="0" y="9">Less</text>
                 <rect x="30" y="0" width="10" height="10" rx="2" fill="#111927" stroke="#1E293B" stroke-width="0.6"/>
                 <rect x="44" y="0" width="10" height="10" rx="2" fill="#0E4F6E"/>

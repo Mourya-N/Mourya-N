@@ -151,11 +151,11 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
       Natural-language codebase intelligence platform powered by Groq LLMs and FAISS vector RAG, featuring interactive dependency architecture graphs, AI Guard vulnerability scanning, and repository health telemetry.
     </td>
     <td width="50%" valign="top">
-      <img src="./assets/icons/wallet.svg" width="28" align="absmiddle" alt=""/> &nbsp;<strong><a href="https://github.com/Mourya-N/ttm">Team Task Manager (TTM)</a> &amp; <a href="https://github.com/Mourya-N/dev.LMS">dev.LMS</a></strong>
+      <img src="./assets/icons/wallet.svg" width="28" align="absmiddle" alt=""/> &nbsp;<strong><a href="https://github.com/Mourya-N/TTM-TeamTaskManager">Team Task Manager (TTM)</a> &amp; <a href="https://github.com/Mourya-N/dev.LMS">dev.LMS</a></strong>
       <br/><br/>
-      <code>Spring Boot</code> <code>React</code> <code>Next.js</code> <code>MongoDB</code> <code>JWT</code> <code>Kubernetes</code>
+      <code>Java</code> <code>Spring Boot</code> <code>React</code> <code>Next.js</code> <code>MongoDB</code> <code>JWT</code>
       <br/><br/>
-      <strong><a href="https://github.com/Mourya-N/ttm">TTM</a></strong>: RBAC Kanban &amp; team project tracker with Spring Security JWT and Docker/Railway deploys.<br/>
+      <strong><a href="https://github.com/Mourya-N/TTM-TeamTaskManager">TTM</a></strong>: RBAC Kanban &amp; team project tracker with Spring Security JWT and Docker/Railway deploys.<br/>
       <strong><a href="https://github.com/Mourya-N/dev.LMS">dev.LMS</a></strong>: Microservices architecture blueprint for Rainbow ERP &amp; LMS ecosystems.
     </td>
   </tr>
@@ -177,6 +177,12 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
   </thead>
   <tbody>
     <tr>
+      <td><a href="https://github.com/Mourya-N/TTM-TeamTaskManager"><strong>TTM-TeamTaskManager</strong></a></td>
+      <td>Team Task Manager — Full-stack Kanban &amp; RBAC collaboration app with Spring Boot, React, and MongoDB.</td>
+      <td align="center"><code>Java</code></td>
+      <td align="center"><code>2026-12-08</code></td>
+    </tr>
+    <tr>
       <td><a href="https://github.com/Mourya-N/LAVRAY"><strong>LAVRAY</strong></a></td>
       <td>AI-native desktop web browser with Electron, strict TypeScript, HAYA AI agent loop, and local MCP server.</td>
       <td align="center"><code>TypeScript</code></td>
@@ -196,7 +202,7 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
     </tr>
     <tr>
       <td><a href="https://github.com/Mourya-N/MouDevBrain"><strong>MouDevBrain</strong></a></td>
-      <td>MouCodeBrain is a high-performance, full-stack intelligence platform that allows developers to interact with their...</td>
+      <td>MouCodeBrain is a high-performance, full-stack intelligence platform that allows developers to interact with their en...</td>
       <td align="center"><code>JavaScript</code></td>
       <td align="center"><code>2026-11-29</code> · ★ 1</td>
     </tr>
@@ -206,17 +212,11 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
       <td align="center"><code>TypeScript</code></td>
       <td align="center"><code>2026-11-06</code> · ★ 1</td>
     </tr>
-    <tr>
-      <td><a href="https://github.com/Mourya-N/My-Portfolio"><strong>My-Portfolio</strong></a></td>
-      <td>Interactive SDE portfolio powered by React and a Spring Boot + MongoDB backend.</td>
-      <td align="center"><code>JavaScript</code></td>
-      <td align="center"><code>2026-07-14</code> · ★ 1</td>
-    </tr>
   </tbody>
 </table>
 <!-- RECENTLY-UPDATED:END -->
 
-<sub>Auto-synced daily via <a href="./.github/workflows/update-recent-repos.yml">GitHub Actions</a>.</sub>
+<sub>Auto-synced hourly &amp; on push via <a href="./.github/workflows/update-recent-repos.yml">GitHub Actions</a>.</sub>
 
 <br/>
 <img src="./assets/divider.svg" width="100%" alt=""/>
@@ -260,7 +260,7 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
 ## Live Contribution Metrics
 
 <div align="center">
-  <img src="./assets/github-metrics.svg" width="100%" alt="Mourya-N Live Contribution Telemetry: 307 contributions in the last year, 53-week heatmap, streaks, and languages"/>
+  <img src="./assets/github-metrics.svg" width="100%" alt="Mourya-N Live Contribution Telemetry: 53-week heatmap, streaks, and languages"/>
   <br/><br/>
   <table>
     <tr>
