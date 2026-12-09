@@ -2,7 +2,7 @@ name: Update Recently Updated Repos & Metrics
 
 on:
   schedule:
-    - cron: "0 * * * *"
+    - cron: "13,43 * * * *"
   push:
     branches:
       - main
@@ -32,6 +32,9 @@ jobs:
           import urllib.request
 
           FALLBACK_DESCRIPTIONS = {
+              "Candidate-Ranking-System": "Full-stack HR applicant scoring, ranking & shortlisting platform (Python, Flask, MySQL/SQLite, pytest).",
+              "Smart-Home-Lighting-System-Powered-by-Bluetooth": "IoT smart home lighting & fan automation system using Arduino, C++, HC-05 Bluetooth, and relays.",
+              "Event-Registration-Form": "AI Summit Connect event registration & coordinator portal with HTML/CSS/JS and Firebase Firestore.",
               "TTM-TeamTaskManager": "Team Task Manager — Full-stack Kanban & RBAC collaboration app with Spring Boot, React, and MongoDB.",
               "Mobile-Wallet-with-Multiple-Currency-Support": "NOVAPAY — Multi-currency FinTech payment wallet (Java 21, Spring Boot, PostgreSQL, Kafka, Redis, React).",
               "LAVRAY": "AI-native desktop web browser with Electron, strict TypeScript, HAYA AI agent loop, and local MCP server.",
@@ -75,7 +78,9 @@ jobs:
               def clean_desc(repo):
                   raw = (repo.get("description") or "").strip()
                   if not raw or raw.lower() in {"ai native", "full stack application", "portfolio"}:
-                      raw = FALLBACK_DESCRIPTIONS.get(repo["name"], raw or "Open-source software project.")
+                      lang = repo.get("language") or "Software"
+                      default_text = f"{repo['name'].replace('-', ' ')} — {lang} repository."
+                      raw = FALLBACK_DESCRIPTIONS.get(repo["name"], raw or default_text)
                   raw = re.sub(r"\*\*(.*?)\*\*", r"\1", raw)
                   if len(raw) > 120:
                       raw = raw[:117].rstrip() + "..."
@@ -197,24 +202,27 @@ jobs:
               "TypeScript": "#3178C6",
               "Java": "#F97316",
               "Python": "#38BDF8",
+              "C++": "#F472B6",
+              "C": "#60A5FA",
               "HTML": "#22D3EE",
           }
           bar_x = 210.0
           bar_w = 762.0
           bar_segments = []
           legend_items = []
-          top_langs = langs.most_common(4)
+          top_langs = langs.most_common(5)
+          shown_total = sum(cnt for _, cnt in top_langs) or 1
           lx = 0
           for i, (lang, cnt) in enumerate(top_langs):
-              w = (cnt / total_lang_repos) * bar_w
+              w = (cnt / shown_total) * bar_w
               if i == len(top_langs) - 1:
                   w = (210.0 + bar_w) - bar_x
               col = LANG_COLORS.get(lang, "#A78BFA")
               rx = ' rx="5"' if i == 0 or i == len(top_langs) - 1 else ""
               bar_segments.append(f'<rect x="{bar_x:.1f}" y="274" width="{w:.1f}" height="9"{rx} fill="{col}"/>')
               pct = round((cnt / total_lang_repos) * 100)
-              legend_items.append(f'<circle cx="{lx + 5}" cy="-3.5" r="4" fill="{col}"/><text x="{lx + 15}" y="0">{html.escape(lang)} ({pct}%)</text>')
-              lx += 155
+              legend_items.append(f'<circle cx="{lx + 5}" cy="-3.5" r="4" fill="{col}"/><text x="{lx + 14}" y="0">{html.escape(lang)} ({pct}%)</text>')
+              lx += 146
               bar_x += w
 
           synced_date = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
@@ -303,7 +311,7 @@ jobs:
               <text x="28" y="282" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#94A3B8">ORIGINAL REPO LANGUAGES</text>
               <rect x="210" y="274" width="762" height="9" rx="4.5" fill="#0F172A" stroke="#1E293B"/>
               {"".join(bar_segments)}
-              <g transform="translate(210, 302)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#CBD5E1">
+              <g transform="translate(210, 302)" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" fill="#CBD5E1">
                 {"".join(legend_items)}
               </g>
             </g>
@@ -318,4 +326,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git diff --quiet README.md assets/github-metrics.svg || (git add README.md assets/github-metrics.svg && git commit -m "chore: refresh recently updated repos and live metrics" && git push)
+          if ! git diff --quiet README.md assets/github-metrics.svg; then
+            git add README.md assets/github-metrics.svg
+            git commit -m "chore: refresh recently updated repos and live metrics"
+            git pull --rebase origin main
+            git push
+          fi

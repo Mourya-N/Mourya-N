@@ -177,6 +177,24 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
   </thead>
   <tbody>
     <tr>
+      <td><a href="https://github.com/Mourya-N/Candidate-Ranking-System"><strong>Candidate-Ranking-System</strong></a></td>
+      <td>Full-stack HR applicant scoring, ranking &amp; shortlisting platform (Python, Flask, MySQL/SQLite, pytest).</td>
+      <td align="center"><code>Python</code></td>
+      <td align="center"><code>2026-12-09</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Mourya-N/Smart-Home-Lighting-System-Powered-by-Bluetooth"><strong>Smart-Home-Lighting-System-Powered-by-Bluetooth</strong></a></td>
+      <td>IoT smart home lighting &amp; fan automation system using Arduino, C++, HC-05 Bluetooth, and relays.</td>
+      <td align="center"><code>C++</code></td>
+      <td align="center"><code>2026-12-09</code></td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Mourya-N/Event-Registration-Form"><strong>Event-Registration-Form</strong></a></td>
+      <td>AI Summit Connect event registration &amp; coordinator portal with HTML/CSS/JS and Firebase Firestore.</td>
+      <td align="center"><code>JavaScript</code></td>
+      <td align="center"><code>2026-12-09</code></td>
+    </tr>
+    <tr>
       <td><a href="https://github.com/Mourya-N/TTM-TeamTaskManager"><strong>TTM-TeamTaskManager</strong></a></td>
       <td>Team Task Manager — Full-stack Kanban &amp; RBAC collaboration app with Spring Boot, React, and MongoDB.</td>
       <td align="center"><code>Java</code></td>
@@ -194,29 +212,11 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
       <td align="center"><code>Java</code></td>
       <td align="center"><code>2026-12-03</code></td>
     </tr>
-    <tr>
-      <td><a href="https://github.com/Mourya-N/dev.LMS"><strong>dev.LMS</strong></a></td>
-      <td>Rainbow ERP &amp; LMS microservices ecosystem architecture and full-stack deep-dive.</td>
-      <td align="center"><code>JavaScript</code></td>
-      <td align="center"><code>2026-11-29</code></td>
-    </tr>
-    <tr>
-      <td><a href="https://github.com/Mourya-N/MouDevBrain"><strong>MouDevBrain</strong></a></td>
-      <td>MouCodeBrain is a high-performance, full-stack intelligence platform that allows developers to interact with their en...</td>
-      <td align="center"><code>JavaScript</code></td>
-      <td align="center"><code>2026-11-29</code> · ★ 1</td>
-    </tr>
-    <tr>
-      <td><a href="https://github.com/Mourya-N/OmniRAG"><strong>OmniRAG</strong></a></td>
-      <td>Enterprise multimodal knowledge intelligence platform with Hybrid RAG, Qdrant, FastAPI, and React 19.</td>
-      <td align="center"><code>TypeScript</code></td>
-      <td align="center"><code>2026-11-06</code> · ★ 1</td>
-    </tr>
   </tbody>
 </table>
 <!-- RECENTLY-UPDATED:END -->
 
-<sub>Auto-synced hourly &amp; on push via <a href="./.github/workflows/update-recent-repos.yml">GitHub Actions</a>.</sub>
+<sub>Auto-synced every 30 mins &amp; on push via <a href="./.github/workflows/update-recent-repos.yml">GitHub Actions</a>.</sub>
 
 <br/>
 <img src="./assets/divider.svg" width="100%" alt=""/>
