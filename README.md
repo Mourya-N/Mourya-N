@@ -177,6 +177,12 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
   </thead>
   <tbody>
     <tr>
+      <td><a href="https://github.com/Mourya-N/LAVRAY"><strong>LAVRAY</strong></a></td>
+      <td>AI Native Browser</td>
+      <td align="center"><code>TypeScript</code></td>
+      <td align="center"><code>2026-12-11</code> · ★ 1</td>
+    </tr>
+    <tr>
       <td><a href="https://github.com/Mourya-N/Candidate-Ranking-System"><strong>Candidate-Ranking-System</strong></a></td>
       <td>Full-stack HR applicant scoring, ranking &amp; shortlisting platform (Python, Flask, MySQL/SQLite, pytest).</td>
       <td align="center"><code>Python</code></td>
@@ -199,12 +205,6 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
       <td>Team Task Manager — Full-stack Kanban &amp; RBAC collaboration app with Spring Boot, React, and MongoDB.</td>
       <td align="center"><code>Java</code></td>
       <td align="center"><code>2026-12-09</code></td>
-    </tr>
-    <tr>
-      <td><a href="https://github.com/Mourya-N/LAVRAY"><strong>LAVRAY</strong></a></td>
-      <td>AI-native desktop web browser with Electron, strict TypeScript, HAYA AI agent loop, and local MCP server.</td>
-      <td align="center"><code>TypeScript</code></td>
-      <td align="center"><code>2026-12-08</code> · ★ 1</td>
     </tr>
     <tr>
       <td><a href="https://github.com/Mourya-N/Mobile-Wallet-with-Multiple-Currency-Support"><strong>Mobile-Wallet-with-Multiple-Currency-Support</strong></a></td>
