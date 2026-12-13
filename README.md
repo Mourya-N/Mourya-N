@@ -180,7 +180,7 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
       <td><a href="https://github.com/Mourya-N/LR-Web"><strong>LR-Web</strong></a></td>
       <td>LAVRAY Introduction and Download Website</td>
       <td align="center"><code>TypeScript</code></td>
-      <td align="center"><code>2026-12-12</code></td>
+      <td align="center"><code>2026-12-12</code> · ★ 1</td>
     </tr>
     <tr>
       <td><a href="https://github.com/Mourya-N/LAVRAY"><strong>LAVRAY</strong></a></td>
