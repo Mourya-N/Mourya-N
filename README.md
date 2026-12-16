@@ -180,7 +180,13 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
       <td><a href="https://github.com/Mourya-N/LAVRAY"><strong>LAVRAY</strong></a></td>
       <td>AI Native Browser</td>
       <td align="center"><code>TypeScript</code></td>
-      <td align="center"><code>2026-12-15</code> · ★ 1</td>
+      <td align="center"><code>2026-12-16</code> · ★ 1</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Mourya-N/Shivayana-Greens"><strong>Shivayana-Greens</strong></a></td>
+      <td>Microgreens</td>
+      <td align="center"><code>TypeScript</code></td>
+      <td align="center"><code>2026-12-16</code></td>
     </tr>
     <tr>
       <td><a href="https://github.com/Mourya-N/LR-Web"><strong>LR-Web</strong></a></td>
@@ -205,12 +211,6 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
       <td>AI Summit Connect event registration &amp; coordinator portal with HTML/CSS/JS and Firebase Firestore.</td>
       <td align="center"><code>JavaScript</code></td>
       <td align="center"><code>2026-12-10</code></td>
-    </tr>
-    <tr>
-      <td><a href="https://github.com/Mourya-N/TTM-TeamTaskManager"><strong>TTM-TeamTaskManager</strong></a></td>
-      <td>Team Task Manager — Full-stack Kanban &amp; RBAC collaboration app with Spring Boot, React, and MongoDB.</td>
-      <td align="center"><code>Java</code></td>
-      <td align="center"><code>2026-12-09</code></td>
     </tr>
   </tbody>
 </table>
