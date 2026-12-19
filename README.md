@@ -177,6 +177,12 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
   </thead>
   <tbody>
     <tr>
+      <td><a href="https://github.com/Mourya-N/TorrentFile-Streamer-Downloader"><strong>TorrentFile-Streamer-Downloader</strong></a></td>
+      <td>TorrentFile Streamer Downloader — TypeScript repository.</td>
+      <td align="center"><code>TypeScript</code></td>
+      <td align="center"><code>2026-12-19</code></td>
+    </tr>
+    <tr>
       <td><a href="https://github.com/Mourya-N/LAVRAY"><strong>LAVRAY</strong></a></td>
       <td>AI Native Browser</td>
       <td align="center"><code>TypeScript</code></td>
@@ -204,12 +210,6 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
       <td><a href="https://github.com/Mourya-N/Smart-Home-Lighting-System-Powered-by-Bluetooth"><strong>Smart-Home-Lighting-System-Powered-by-Bluetooth</strong></a></td>
       <td>IoT smart home lighting &amp; fan automation system using Arduino, C++, HC-05 Bluetooth, and relays.</td>
       <td align="center"><code>C++</code></td>
-      <td align="center"><code>2026-12-10</code></td>
-    </tr>
-    <tr>
-      <td><a href="https://github.com/Mourya-N/Event-Registration-Form"><strong>Event-Registration-Form</strong></a></td>
-      <td>AI Summit Connect event registration &amp; coordinator portal with HTML/CSS/JS and Firebase Firestore.</td>
-      <td align="center"><code>JavaScript</code></td>
       <td align="center"><code>2026-12-10</code></td>
     </tr>
   </tbody>
