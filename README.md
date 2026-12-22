@@ -177,6 +177,12 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
   </thead>
   <tbody>
     <tr>
+      <td><a href="https://github.com/Mourya-N/LAVRAY"><strong>LAVRAY</strong></a></td>
+      <td>AI Native Browser</td>
+      <td align="center"><code>TypeScript</code></td>
+      <td align="center"><code>2026-12-22</code> · ★ 1</td>
+    </tr>
+    <tr>
       <td><a href="https://github.com/Mourya-N/Shivayana-Greens"><strong>Shivayana-Greens</strong></a></td>
       <td>Microgreens</td>
       <td align="center"><code>TypeScript</code></td>
@@ -187,12 +193,6 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
       <td>TorrentFile Streamer Downloader — TypeScript repository.</td>
       <td align="center"><code>TypeScript</code></td>
       <td align="center"><code>2026-12-20</code></td>
-    </tr>
-    <tr>
-      <td><a href="https://github.com/Mourya-N/LAVRAY"><strong>LAVRAY</strong></a></td>
-      <td>AI Native Browser</td>
-      <td align="center"><code>TypeScript</code></td>
-      <td align="center"><code>2026-12-17</code> · ★ 1</td>
     </tr>
     <tr>
       <td><a href="https://github.com/Mourya-N/LR-Web"><strong>LR-Web</strong></a></td>
