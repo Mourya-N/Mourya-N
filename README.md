@@ -180,7 +180,13 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
       <td><a href="https://github.com/Mourya-N/LAVRAY"><strong>LAVRAY</strong></a></td>
       <td>AI Native Browser</td>
       <td align="center"><code>TypeScript</code></td>
-      <td align="center"><code>2026-12-25</code> · ★ 1</td>
+      <td align="center"><code>2026-12-27</code> · ★ 1</td>
+    </tr>
+    <tr>
+      <td><a href="https://github.com/Mourya-N/LR-Web"><strong>LR-Web</strong></a></td>
+      <td>LAVRAY Introduction and Download Website</td>
+      <td align="center"><code>TypeScript</code></td>
+      <td align="center"><code>2026-12-27</code> · ★ 1</td>
     </tr>
     <tr>
       <td><a href="https://github.com/Mourya-N/Shivayana-Greens"><strong>Shivayana-Greens</strong></a></td>
@@ -193,12 +199,6 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
       <td>TorrentFile Streamer Downloader — TypeScript repository.</td>
       <td align="center"><code>TypeScript</code></td>
       <td align="center"><code>2026-12-20</code></td>
-    </tr>
-    <tr>
-      <td><a href="https://github.com/Mourya-N/LR-Web"><strong>LR-Web</strong></a></td>
-      <td>LAVRAY Introduction and Download Website</td>
-      <td align="center"><code>TypeScript</code></td>
-      <td align="center"><code>2026-12-12</code> · ★ 1</td>
     </tr>
     <tr>
       <td><a href="https://github.com/Mourya-N/Candidate-Ranking-System"><strong>Candidate-Ranking-System</strong></a></td>
