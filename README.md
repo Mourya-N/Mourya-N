@@ -177,16 +177,16 @@ philosophy: "Clean code. Scalable systems. Ship with intent."
   </thead>
   <tbody>
     <tr>
+      <td><a href="https://github.com/Mourya-N/LAVRAY"><strong>LAVRAY</strong></a></td>
+      <td>AI Native Browser</td>
+      <td align="center"><code>TypeScript</code></td>
+      <td align="center"><code>2027-01-01</code> · ★ 1</td>
+    </tr>
+    <tr>
       <td><a href="https://github.com/Mourya-N/KiteTradeBot"><strong>KiteTradeBot</strong></a></td>
       <td>KiteTradeBot — Python repository.</td>
       <td align="center"><code>Python</code></td>
       <td align="center"><code>2026-12-29</code></td>
-    </tr>
-    <tr>
-      <td><a href="https://github.com/Mourya-N/LAVRAY"><strong>LAVRAY</strong></a></td>
-      <td>AI Native Browser</td>
-      <td align="center"><code>TypeScript</code></td>
-      <td align="center"><code>2026-12-28</code> · ★ 1</td>
     </tr>
     <tr>
       <td><a href="https://github.com/Mourya-N/LR-Web"><strong>LR-Web</strong></a></td>
